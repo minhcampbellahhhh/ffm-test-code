@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinFin Mind Minigame</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #00a04d; --green-light: #29B6F6; --green-pale: #E1F5FE;
+  --amber: #F57F17; --amber-light: #FFD54F; --amber-pale: #FFF8E1;
+  --red: #C62828; --red-light: #EF5350;
+  --sky: #0277BD; --sky-light: #4FC3F7; --sky-pale: #E1F5FE;
+  --gold: #F9A825; --gold-dark: #F57F17;
+  --purple: #6A1B9A; --purple-light: #CE93D8; --purple-pale: #F3E5F5;
+  --bg: transparent; --card: rgba(255,255,255,0.92); --border: #B3E5FC;
+  --text: #0D2137; --text2: #1A4A6B; --text3: #4A7FA0;
+  --radius: 16px; --shadow: 0 4px 24px rgba(46,125,50,0.10);
+  --finfin: #0277BD;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Nunito', sans-serif; background: url('Image/background.png') no-repeat center center; background-size: cover; background-attachment: fixed; } 
+h1,h2,h3,h4 { font-family: 'Baloo 2', cursive; }
+
+/* NAV */
+nav { background: rgba(255,255,255,0.20); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1.5px solid rgba(255,255,255,0.35); padding: 0.75rem 1.5rem; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 24px rgba(0,100,150,0.15); position: sticky; top: 0; z-index: 100; }
+.nav-logo { display: flex; align-items: center; gap: 10px; color: #01579B; font-family: 'Baloo 2', cursive; font-size: 1.5rem; font-weight: 800; text-shadow: 0 1px 3px rgba(255,255,255,0.6); }
+.nav-logo span { font-size: 1.8rem; }
+.nav-tabs { display: flex; gap: 4px; }
+.tab-btn { background: rgba(255,255,255,0.25); border: 1.5px solid rgba(255,255,255,0.4); color: #01579B; padding: 8px 18px; border-radius: 30px; cursor: pointer; font-family: 'Nunito', sans-serif; font-size: 0.9rem; font-weight: 700; transition: all 0.2s; }
+.tab-btn:hover, .tab-btn.active { background: rgba(255,255,255,0.90); color: var(--sky); box-shadow: 0 2px 12px rgba(0,0,0,0.10); }
+.streak-badge { background: var(--amber); color: #fff; padding: 6px 14px; border-radius: 30px; font-weight: 700; font-size: 0.9rem; display: flex; align-items: center; gap: 6px; }
+
+/* PAGES */
+.page { display: none; padding: 1.5rem; max-width: 960px; margin: 0 auto; animation: fadeIn 0.3s ease; }
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* MAP PAGE */
+.map-header { text-align: center; margin-bottom: 1.5rem; }
+.map-header h2 { font-size: 2rem; color: var(--sky); } /* Đã đổi sang --sky */
+.map-header p { color: var(--text2); font-size: 1rem; }
+.map-container { display: grid; grid-template-columns: 1fr 340px; gap: 1.5rem; }
+.vietnam-map { background: rgba(255,255,255,0.75); backdrop-filter: blur(6px); border-radius: var(--radius); padding: 1.25rem; border: 2px solid rgba(255,255,255,0.6); position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; box-shadow: 0 8px 32px rgba(0,100,150,0.15); }
+.map-svg-wrap { position: relative; }
+.map-svg-wrap svg { max-width: 220px; }
+.map-pin { position: absolute; cursor: pointer; transition: transform 0.2s; }
+.map-pin:hover { transform: scale(1.2); }
+.map-pin.locked { filter: grayscale(1) opacity(0.5); cursor: not-allowed; }
+.pin-icon { font-size: 1.8rem; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+.map-info { background: var(--card); border-radius: var(--radius); padding: 1.25rem; border: 2px solid var(--border); }
+.map-info h3 { color: var(--sky); margin-bottom: 0.5rem; font-size: 1.3rem; } /* Đã đổi sang --sky */
+.map-info p { color: var(--text2); font-size: 0.92rem; line-height: 1.6; }
+.location-video { width: 100%; border-radius: 10px; background: #000; height: 160px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.9rem; margin-top: 0.75rem; cursor: pointer; border: none; }
+.unlock-hint { background: var(--amber-pale); border: 1.5px dashed var(--amber); border-radius: 10px; padding: 0.75rem 1rem; font-size: 0.9rem; color: var(--amber); margin-top: 0.75rem; text-align: center; }
+
+/* PROGRESS SIDEBAR */
+.progress-section { display: flex; flex-direction: column; gap: 1rem; }
+.progress-card { background: rgba(255,255,255,0.88); backdrop-filter: blur(6px); border-radius: var(--radius); padding: 1.25rem; border: 2px solid rgba(255,255,255,0.7); box-shadow: 0 4px 24px rgba(0,80,120,0.12); }
+.progress-card h3 { font-size: 1.1rem; color: var(--sky); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 6px; } /* Đã đổi sang --sky */
+.phase-badge { font-size: 0.72rem; padding: 2px 10px; border-radius: 20px; font-weight: 700; }
+.phase-1 { background: var(--sky-pale); color: var(--sky); }
+.phase-2 { background: var(--purple-pale); color: var(--purple); }
+.phase-3 { background: #FFEBEE; color: var(--red); }
+.day-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.day-dot { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.2s; border: 2px solid transparent; }
+.day-dot.done { background: var(--green); color: #fff; border-color: var(--green); }
+.day-dot.active { background: var(--amber); color: #fff; border-color: var(--amber); animation: pulse 1.5s infinite; }
+.day-dot.locked { background: #eee; color: #aaa; cursor: not-allowed; }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(245,127,23,0.4); } 50% { box-shadow: 0 0 0 6px rgba(245,127,23,0); } }
+.gift-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 0.5rem; }
+.gift-item { background: var(--amber-pale); border: 1.5px solid var(--gold); border-radius: 10px; padding: 4px 10px; font-size: 0.82rem; color: var(--amber); font-weight: 700; }
+
+/* MISSION PAGE */
+.mission-header { text-align: center; margin-bottom: 1.5rem; }
+.mission-header h2 { font-size: 1.8rem; color: var(--sky); } /* Đã đổi sang --sky */
+.day-selector { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 1.5rem; }
+.day-nav { background: var(--sky); color: #fff; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; }
+.day-label { font-size: 1.1rem; font-weight: 700; color: var(--text); min-width: 120px; text-align: center; }
+.mission-card { background: rgba(255,255,255,0.90); backdrop-filter: blur(8px); border-radius: var(--radius); padding: 1.5rem; border: 2px solid rgba(255,255,255,0.7); box-shadow: 0 4px 24px rgba(0,80,120,0.15); margin-bottom: 1.5rem; }
+.mission-card .mission-icon { font-size: 2.5rem; text-align: center; margin-bottom: 0.75rem; }
+.mission-card h3 { font-size: 1.3rem; color: var(--sky); text-align: center; margin-bottom: 0.75rem; } /* Đã đổi sang --sky */
+.mission-card .desc { color: var(--text2); font-size: 0.95rem; line-height: 1.65; margin-bottom: 1rem; text-align: center; }
+.phase-label { text-align: center; font-size: 0.8rem; font-weight: 700; padding: 3px 14px; border-radius: 20px; display: inline-block; margin: 0 auto 1rem; }
+.ai-section { background: var(--sky-pale); border-radius: 12px; padding: 1.25rem; border: 1.5px solid var(--green-light); margin-top: 1rem; }
+.ai-section h4 { color: var(--sky); margin-bottom: 0.6rem; font-size: 1rem; display: flex; align-items: center; gap: 6px; }
+.ai-question { background: #fff; border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.75rem; font-size: 0.95rem; color: var(--text); border-left: 4px solid var(--sky); }
+.response-area { width: 100%; border: 1.5px solid var(--border); border-radius: 10px; padding: 0.75rem 1rem; font-family: 'Nunito', sans-serif; font-size: 0.95rem; resize: vertical; min-height: 90px; color: var(--text); background: #fff; }
+.response-area:focus { outline: none; border-color: var(--green); }
+.ai-feedback { background: #fff; border-radius: 10px; padding: 1rem; margin-top: 0.75rem; border: 1.5px solid var(--green-light); display: none; }
+.ai-feedback.show { display: block; }
+.ai-feedback .score-row { display: flex; gap: 8px; margin-bottom: 0.5rem; flex-wrap: wrap; }
+.score-chip { padding: 3px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; }
+.score-chip.good { background: var(--green-pale); color: var(--green); }
+.score-chip.ok { background: var(--amber-pale); color: var(--amber); }
+.score-chip.improve { background: #FFEBEE; color: var(--red); }
+.btn-primary { background: var(--sky); color: #fff; border: none; border-radius: 30px; padding: 10px 28px; font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.2s; margin-top: 0.75rem; border: 1.5px solid var(--sky-pale)}
+.btn-primary:hover { background: var(--sky-pale); color: var(--sky); transform: translateY(-1px); border: 1.5px solid var(--sky) }
+.btn-primary:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+.btn-secondary { background: var(--green-pale); color: var(--sky); border: 1.5px solid var(--sky); border-radius: 30px; padding: 8px 20px; font-family: 'Nunito', sans-serif; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1rem; justify-content: center; }
+.parent-note { background: var(--amber-pale); border: 1.5px dashed var(--amber); border-radius: 10px; padding: 0.85rem 1rem; font-size: 0.9rem; color: var(--amber); margin-top: 1rem; display: flex; align-items: flex-start; gap: 8px; }
+
+/* Thay đổi style banner hoàn thành nhiệm vụ tại đây */
+.complete-banner { background: var(--green); color: #fff; border-radius: var(--radius); padding: 1.5rem; text-align: center; display: none; border: 2px solid var(--green); }
+.complete-banner.show { display: block; }
+.complete-banner h3 { font-size: 1.5rem; margin-bottom: 0.5rem; color: #fff; } /* Ghi đè màu chữ h3 bên trong banner */
+
+/* GAME COMPONENTS */
+.game-area { margin-top: 1rem; }
+.drag-area { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 0.75rem; }
+.drag-chip { background: var(--sky-pale); border: 1.5px solid var(--sky-light); border-radius: 20px; padding: 6px 14px; cursor: grab; font-size: 0.9rem; color: var(--sky); font-weight: 600; user-select: none; transition: all 0.15s; }
+.drag-chip:hover { background: var(--sky-light); color: #fff; }
+.drop-slot { border: 2px dashed var(--border); border-radius: 10px; padding: 10px 14px; min-height: 42px; font-size: 0.9rem; color: var(--text3); transition: all 0.2s; }
+.drop-slot.filled { background: var(--green-pale); border-color: var(--green); color: var(--green); font-weight: 700; }
+.drop-slot.wrong { background: #FFEBEE; border-color: var(--red-light); color: var(--red); }
+.choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 0.75rem; }
+.choice-btn { background: var(--card); border: 2px solid var(--border); border-radius: 12px; padding: 12px; cursor: pointer; font-size: 0.9rem; color: var(--text); font-weight: 600; text-align: center; transition: all 0.2s; font-family: 'Nunito', sans-serif; }
+.choice-btn:hover { border-color: var(--green-light); background: var(--green-pale); }
+.choice-btn.correct { border-color: var(--green); background: var(--green-pale); color: var(--green); }
+.choice-btn.wrong { border-color: var(--red-light); background: #FFEBEE; color: var(--red); }
+.evidence-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.evidence-card { background: var(--card); border: 2px solid var(--border); border-radius: 12px; padding: 10px; cursor: pointer; text-align: center; font-size: 0.88rem; transition: all 0.2s; }
+.evidence-card:hover { border-color: var(--sky-light); }
+.evidence-card.selected { border-color: var(--sky); background: var(--sky-pale); }
+.flip-card-wrap { perspective: 600px; }
+.flip-card { width: 100%; min-height: 80px; transform-style: preserve-3d; transition: transform 0.5s; cursor: pointer; }
+.flip-card.flipped { transform: rotateY(180deg); }
+.flip-front, .flip-back { position: absolute; width: 100%; backface-visibility: hidden; border-radius: 12px; padding: 12px; }
+.flip-front { background: var(--green); color: #fff; }
+.flip-back { background: var(--green-pale); color: var(--green); transform: rotateY(180deg); border: 2px solid var(--green-light); }
+.pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pc-card { border-radius: 12px; padding: 10px; border: 1.5px solid var(--border); }
+.pc-card.pro { background: var(--green-pale); border-color: var(--green-light); }
+.pc-card.con { background: #FFEBEE; border-color: #FFCDD2; }
+.pc-title { font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
+.pc-card.pro .pc-title { color: var(--green); }
+.pc-card.con .pc-title { color: var(--red); }
+.pc-item { font-size: 0.82rem; color: var(--text2); padding: 3px 0; display: flex; align-items: flex-start; gap: 5px; }
+
+/* SCORECARD PAGE */
+.score-header { text-align: center; margin-bottom: 1.5rem; }
+.score-header h2 { font-size: 1.8rem; color: var(--sky); } /* Đã đổi sang --sky */
+.score-header p { color: var(--text2); }
+.score-legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+.legend-card { background: var(--card); border-radius: 12px; padding: 1rem; text-align: center; border: 1.5px solid var(--border); }
+.legend-num { font-size: 1.5rem; font-weight: 800; font-family: 'Baloo 2', cursive; }
+.legend-lbl { font-size: 0.8rem; color: var(--text2); margin-top: 3px; }
+.score-table-wrap { background: rgba(255,255,255,0.90); backdrop-filter: blur(6px); border-radius: var(--radius); border: 2px solid rgba(255,255,255,0.7); overflow: hidden; box-shadow: 0 4px 24px rgba(0,80,120,0.12); }
+.score-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.score-table th { background: var(--sky); color: #fff; padding: 10px 8px; text-align: center; font-weight: 700; font-size: 0.82rem; } /* Đã đổi sang --sky */
+.score-table td { padding: 8px; text-align: center; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: middle; }
+.score-table tr:last-child td { border-bottom: none; }
+.score-table tr.phase-header td { background: var(--green-pale); font-weight: 700; color: var(--green); font-size: 0.82rem; text-align: left; padding-left: 12px; }
+.score-table tr:hover td:not(.phase-row) { background: var(--green-pale); }
+.score-input { width: 44px; border: 1.5px solid var(--border); border-radius: 6px; padding: 4px; text-align: center; font-size: 0.85rem; color: var(--text); font-family: 'Nunito', sans-serif; }
+.score-input:focus { outline: none; border-color: var(--green); }
+.total-cell { font-weight: 800; color: var(--green); font-size: 1rem; }
+.approve-btn { background: var(--green); color: #fff; border: none; border-radius: 20px; padding: 4px 12px; cursor: pointer; font-size: 0.8rem; font-weight: 700; }
+.approve-btn.approved { background: #ccc; }
+.summary-bar { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 1.5rem; }
+.summary-stat { background: var(--card); border-radius: 12px; padding: 1rem 1.25rem; border: 2px solid var(--border); flex: 1; text-align: center; min-width: 120px; }
+.summary-stat .num { font-size: 1.8rem; font-weight: 800; font-family: 'Baloo 2', cursive; color: var(--green); }
+.summary-stat .lbl { font-size: 0.8rem; color: var(--text2); }
+.export-btn { background: var(--amber); color: #fff; border: none; border-radius: 30px; padding: 10px 24px; font-family: 'Nunito', sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; margin-top: 1rem; }
+.print-area { display: flex; justify-content: flex-end; margin-top: 1rem; gap: 10px; }
+
+/* LOADING */
+.ai-loading { display: flex; align-items: center; gap: 8px; color: var(--text3); font-size: 0.9rem; padding: 0.5rem; }
+.dot-spin { display: flex; gap: 4px; }
+.dot-spin span { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: dotBounce 1.2s infinite; }
+.dot-spin span:nth-child(2) { animation-delay: 0.2s; }
+.dot-spin span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dotBounce { 0%,100% { transform: translateY(0); opacity: 0.5; } 50% { transform: translateY(-5px); opacity: 1; } }
+
+/* MODAL */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; display: flex; align-items: center; justify-content: center; display: none; }
+.modal-overlay.show { display: flex; }
+.modal-box { background: #fff; border-radius: var(--radius); padding: 2rem; max-width: 440px; width: 90%; text-align: center; }
+.modal-box h3 { font-size: 1.4rem; color: var(--sky); margin-bottom: 0.75rem; } /* Đã đổi sang --sky */
+.modal-box p { color: var(--text2); font-size: 0.95rem; margin-bottom: 1.25rem; }
+.confetti { font-size: 2.5rem; margin-bottom: 0.5rem; }
+.close-modal { background: var(--green); color: #fff; border: none; border-radius: 30px; padding: 10px 28px; font-family: 'Nunito', sans-serif; font-weight: 700; cursor: pointer; font-size: 1rem; }
+
+@media (max-width: 700px) {
+  .map-container { grid-template-columns: 1fr; }
+  .pros-cons { grid-template-columns: 1fr; }
+  .score-legend { grid-template-columns: 1fr 1fr; }
+  nav { flex-wrap: wrap; gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-logo"><img src="Image/mini_game_logo.png" alt="FinFin Mind" style="max-width: 150px;" class="h-10 md:h-14 w-auto transition-all duration-300 hover:scale-110"></div>
+    <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showPage('map')">🗺️ Bản đồ</button>
+    <button class="tab-btn" onclick="showPage('mission')">⚡ Nhiệm vụ</button>
+    <button class="tab-btn" onclick="showPage('scorecard')">📋 Phụ huynh</button>
+  </div>
+  <div class="streak-badge">🔥 <span id="streakNum">3</span> ngày</div>
+</nav>
+
+<div class="page active" id="page-map">
+  <div class="map-header">
+    <h2>🗺️ Hành trình khám phá Việt Nam</h2>
+    <p>Hoàn thành nhiệm vụ mỗi ngày để mở khóa danh lam thắng cảnh mới cùng FinFin!</p>
+  </div>
+  <div class="map-container">
+    <div class="vietnam-map">
+      <p style="font-size:0.85rem;color:var(--sky);margin-bottom:1rem;text-align:center;">Bấm vào địa điểm đã mở khóa để khám phá!</p>
+      <div style="position:relative;width:500px;margin:0 auto;">
+        <img src="Image/bandovietnam.png" alt="Bản đồ Việt Nam" style="width:100%;display:block;"/>
+        <div class="map-pin" style="top:18.6%;left:40.2%;transform:translate(-50%,-50%);" onclick="openLocation('hanoi')" title="Hà Nội">
+          <div class="pin-icon" style="font-size:1.6rem;">📍</div>
+        </div>
+        <div class="map-pin locked" style="top:31.3%;left:38.3%;transform:translate(-50%,-50%);" title="Thanh Hoá (khóa – cần 5 ngày)">
+          <div class="pin-icon" style="font-size:1.6rem;">🔒</div>
+        </div>
+        <div class="map-pin locked" style="top:49.9%;left:53.3%;transform:translate(-50%,-50%);" title="Đà Nẵng (khóa)">
+          <div class="pin-icon" style="font-size:1.6rem;">🔒</div>
+        </div>
+        <div class="map-pin locked" style="top:69.0%;left:53.9%;transform:translate(-50%,-50%);" title="Đà Lạt (khóa)">
+          <div class="pin-icon" style="font-size:1.6rem;">🔒</div>
+        </div>
+        <div class="map-pin locked" style="top:78.2%;left:45.9%;transform:translate(-50%,-50%);" title="TP Hồ Chí Minh (khóa)">
+          <div class="pin-icon" style="font-size:1.6rem;">🔒</div>
+        </div>
+      </div>
+      <div class="unlock-hint">🔓 Hoàn thành 5 ngày liên tiếp để mở địa điểm mới!</div>
+      <div id="todayDoneNote" class="unlock-hint" style="display: none; background: var(--green-pale); color: var(--green); border-color: var(--green);">
+  🎉 Đã hoàn thành nhiệm vụ hôm nay, hãy quay lại vào ngày mai để nhận nhiệm vụ mới nha!</div>
+    </div>
+
+    <div class="progress-section">
+      <div id="locationInfo" class="map-info" style="display:none;">
+        <h3 id="locName"></h3>
+        <p id="locDesc"></p>
+        <button class="location-video" id="locVideoBtn">▶️ Xem video giới thiệu</button>
+      </div>
+      <div class="progress-card">
+        <h3>📅 Tiến độ 21 ngày</h3>
+        <div style="display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+          <span class="phase-badge phase-1">Giai đoạn 1: Ngày 1–7</span>
+          <span class="phase-badge phase-2">Giai đoạn 2: Ngày 8–14</span>
+          <span class="phase-badge phase-3">Giai đoạn 3: Ngày 15–21</span>
+        </div>
+        <div class="day-grid" id="dayGrid"></div>
+      </div>
+      <div class="progress-card">
+        <h3>🎁 Quà nhận được hôm nay</h3>
+        <div class="gift-row">
+          <div class="gift-item">🏠 Mái nhà đỏ</div>
+          <div class="gift-item">🌸 Cây hoa</div>
+          <div class="gift-item">⭐ 50 sao</div>
+        </div>
+      </div>
+      <div class="progress-card">
+        <h3>🏆 Thành tích của bé</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div style="text-align:center;background:var(--green-pale);border-radius:10px;padding:10px;">
+            <div style="font-size:1.6rem;font-family:'Baloo 2';font-weight:800;color:var(--green);" id="doneCount">3</div>
+            <div style="font-size:0.78rem;color:var(--text2);">Ngày hoàn thành</div>
+          </div>
+          <div style="text-align:center;background:var(--amber-pale);border-radius:10px;padding:10px;">
+            <div style="font-size:1.6rem;font-family:'Baloo 2';font-weight:800;color:var(--amber);">1</div>
+            <div style="font-size:0.78rem;color:var(--text2);">Địa điểm mở khóa</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-mission">
+  <div class="mission-header">
+    <h2>⚡ Nhiệm vụ hàng ngày</h2>
+  </div>
+  <div class="day-selector">
+    <button class="day-nav" onclick="changeDay(-1)">‹</button>
+    <div class="day-label" id="dayLabel">Ngày 4 – Hôm nay</div>
+    <button class="day-nav" onclick="changeDay(1)">›</button>
+  </div>
+  <div id="missionContent"></div>
+</div>
+
+<div class="page" id="page-scorecard">
+  <div class="score-header">
+    <h2>📋 Bảng chấm điểm phụ huynh</h2>
+    <p>Theo dõi và đánh giá tiến trình học tập tư duy phản biện của bé trong 21 ngày</p>
+  </div>
+  <div class="score-legend">
+    <div class="legend-card">
+      <div class="legend-num" style="color:var(--green);">10đ</div>
+      <div class="legend-lbl">✅ Hoàn thành nhiệm vụ</div>
+    </div>
+    <div class="legend-card">
+      <div class="legend-num" style="color:var(--sky);">5đ</div>
+      <div class="legend-lbl">🧠 Trả lời logic & rõ ràng</div>
+    </div>
+    <div class="legend-card">
+      <div class="legend-num" style="color:var(--amber);">5đ</div>
+      <div class="legend-lbl">🙋 Chủ động hỏi thêm</div>
+    </div>
+  </div>
+  <div class="score-table-wrap">
+    <table class="score-table" id="scoreTable">
+      <thead>
+        <tr>
+          <th style="width:50px;">Ngày</th>
+          <th>Nhiệm vụ</th>
+          <th style="width:80px;">✅ Hoàn thành (10đ)</th>
+          <th style="width:80px;">🧠 Logic (5đ)</th>
+          <th style="width:80px;">🙋 Hỏi thêm (5đ)</th>
+          <th style="width:60px;">Tổng</th>
+          <th style="width:80px;">Duyệt</th>
+        </tr>
+      </thead>
+      <tbody id="scoreTbody"></tbody>
+    </table>
+  </div>
+  <div class="summary-bar" id="summaryBar"></div>
+  <div class="print-area">
+    <button class="export-btn" onclick="printScorecard()">🖨️ In bảng điểm</button>
+    <button class="export-btn" style="background:var(--sky);" onclick="exportCSV()">📥 Xuất CSV</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <div class="confetti">🎉</div>
+    <h3 id="modalTitle">Tuyệt vời!</h3>
+    <p id="modalMsg">Bé đã hoàn thành nhiệm vụ hôm nay!</p>
+    <button class="close-modal" onclick="closeModal()">Tiếp tục</button>
+  </div>
+</div>
+
+<script>
+// ====================== DỮ LIỆU NHIỆM VỤ ======================
+const MISSIONS = [
+  { day:1, phase:1, title:'Tìm 5 điều khác thường', icon:'🔍', desc:'Nhìn vào một bức tranh hoặc ảnh (nhà, lớp, công viên) và tìm 5 điều bất thường trong đó!', type:'ai_open', prompt:'Bé quan sát bức tranh và tìm 5 điều bất thường. Bé trả lời:', parentApprove:false },
+  { day:2, phase:1, title:'Đặt 10 câu hỏi "Tại sao?"', icon:'❓', desc:'Chọn 1 đồ vật quen thuộc: cái muỗng, cái cốc, bàn chải... Bé hãy đặt 10 câu hỏi "Tại sao nó lại như vậy?"', type:'ai_open', prompt:'Bé đặt 10 câu hỏi Tại sao về một đồ vật. Bé trả lời:', parentApprove:false },
+  { day:3, phase:1, title:'Hộp bí ẩn', icon:'📦', desc:'Nghe những gợi ý về đồ vật bí ẩn trong hộp (không được mở!). Đưa ra suy đoán của bé nhé!', type:'mystery_box', prompt:'Bé nghe gợi ý và đoán đồ vật trong hộp. Bé đoán là:', parentApprove:false },
+  { day:4, phase:1, title:'"Nếu… thì sao?"', icon:'💭', desc:'Tình huống kỳ lạ: "Nếu sáng mai thức dậy, mọi đồ chơi biết nói chuyện thì sao?" – Đưa ra 3 hệ quả!', type:'ai_open', prompt:'Bé nghĩ ra 3 hệ quả cho tình huống kỳ lạ. Bé trả lời:', parentApprove:true },
+  { day:5, phase:1, title:'Thám tử giác quan', icon:'🕵️', desc:'Chọn 1 đồ vật → miêu tả bằng 5 giác quan: nhìn, nghe, ngửi, chạm, nếm (nếu an toàn). Ba mẹ sẽ đoán đồ vật đó!', type:'ai_open', prompt:'Bé miêu tả đồ vật bằng 5 giác quan để ba mẹ đoán. Bé miêu tả:', parentApprove:true },
+  { day:6, phase:1, title:'Thám tử giác quan (tiếp)', icon:'🧪', desc:'Lần này bé chọn một đồ vật khác và miêu tả thật tỉ mỉ hơn bằng 5 giác quan!', type:'ai_open', prompt:'Bé miêu tả đồ vật khác bằng 5 giác quan. Bé miêu tả:', parentApprove:true },
+  { day:7, phase:1, title:'Thám tử giác quan (hoàn thành)', icon:'🏅', desc:'Lần cuối cùng! Chọn đồ vật yêu thích nhất và mô tả thật xuất sắc để ba mẹ không đoán được!', type:'ai_open', prompt:'Bé miêu tả đồ vật yêu thích bằng 5 giác quan. Bé miêu tả:', parentApprove:true },
+  { day:8, phase:2, title:'So sánh 2 đồ vật', icon:'⚖️', desc:'Nhìn 2 vật: xe đạp & xe máy. Liệt kê điểm giống nhau và khác nhau giữa chúng!', type:'compare', prompt:'Bé so sánh 2 đồ vật giống và khác nhau. Bé trả lời:', parentApprove:false },
+  { day:9, phase:2, title:'Tìm nguyên nhân–kết quả', icon:'🔗', desc:'"Bạn A làm rơi chai nước." Tìm 3 nguyên nhân có thể và 3 hậu quả xảy ra!', type:'ai_open', prompt:'Bé tìm nguyên nhân và kết quả cho tình huống. Bé trả lời:', parentApprove:true },
+  { day:10, phase:2, title:'Bẻ khóa thông tin sai', icon:'🔓', desc:'Đọc 3 câu: 2 câu đúng, 1 câu sai. Bé phải phát hiện câu sai và giải thích tại sao!', type:'find_wrong', prompt:'Bé phát hiện câu sai trong 3 câu đưa ra. Bé chọn:', parentApprove:false },
+  { day:11, phase:2, title:'Tìm góc nhìn khác', icon:'👁️', desc:'"Bạn B gây mất trật tự trong lớp." Hỏi: Giáo viên nhìn thế nào? Bạn B nghĩ gì? Bạn xung quanh nhìn thế nào?', type:'ai_open', prompt:'Bé đưa ra nhiều góc nhìn khác nhau về tình huống. Bé trả lời:', parentApprove:false },
+  { day:12, phase:2, title:'Sửa lỗi lập luận', icon:'✏️', desc:'"Tất cả bạn giỏi Toán đều giỏi Văn." Chỉ ra lỗi sai và nêu ví dụ ngược lại!', type:'ai_open', prompt:'Bé chỉ ra lỗi lập luận và đưa ví dụ phản bác. Bé trả lời:', parentApprove:false },
+  { day:13, phase:2, title:'Mảnh ghép hoàn hảo', icon:'🧩', desc:'Kéo mảnh ghép đúng vào lỗ trống trong câu chuyện!', type:'drag_drop', prompt:'Bé kéo thả mảnh ghép đúng vào câu chuyện.', parentApprove:false },
+  { day:14, phase:2, title:'Bản đồ tư duy mini', icon:'🗺️', desc:'Chọn chủ đề bé thích → vẽ bản đồ tư duy 4 nhánh: Gì? Ở đâu? Tại sao? Nếu… thì sao?', type:'mind_map', prompt:'Bé tạo bản đồ tư duy về chủ đề yêu thích. Bé viết:', parentApprove:true },
+  { day:15, phase:3, title:'Bắt lỗi tin giả', icon:'🔎', desc:'"Uống 50 cốc nước cam sẽ giúp cao thêm 10cm trong 1 tuần." Bé NGHI NGỜ hay TIN? Và tại sao?', type:'fake_news', prompt:'Bé đánh giá thông tin có đáng tin không. Bé chọn:', parentApprove:false },
+  { day:16, phase:3, title:'Truy tìm bằng chứng', icon:'🔬', desc:'"Bạn Nam chắc là người làm rơi vỡ chậu hoa." Kéo 2 bằng chứng hợp lý nhất!', type:'evidence', prompt:'Bé chọn 2 bằng chứng phù hợp nhất. Bé chọn:', parentApprove:false },
+  { day:17, phase:3, title:'Cân não 2 phương án', icon:'🧠', desc:'Có 30 phút rảnh: Xem video hay Chơi xếp hình? Lật thẻ xem ưu/nhược điểm rồi quyết định!', type:'pros_cons', prompt:'Bé cân nhắc ưu nhược điểm và ra quyết định. Bé chọn:', parentApprove:false },
+  { day:18, phase:3, title:'Reset năng lượng', icon:'🎨', desc:'Nhìn tấm ảnh này và chỉ ra những điều vô lý trong đó. Thư giãn và quan sát thật kỹ nhé!', type:'ai_open', prompt:'Bé tìm những điều vô lý trong hình ảnh. Bé thấy:', parentApprove:false },
+  { day:19, phase:3, title:'Phòng thí nghiệm mini', icon:'⚗️', desc:'"Điều gì xảy ra nếu thả quả bóng cao su vào nước?" Chọn câu trả lời đúng!', type:'experiment', prompt:'Bé dự đoán kết quả thí nghiệm. Bé chọn:', parentApprove:false },
+  { day:20, phase:3, title:'Tòa án mini', icon:'⚖️', desc:'Bạn Gấu bị nói "ăn hết bánh". Kéo thả bằng chứng để bảo vệ Gấu!', type:'court', prompt:'Bé làm luật sư bảo vệ nhân vật bằng bằng chứng. Bé chọn:', parentApprove:false },
+  { day:21, phase:3, title:'Trình bày quan điểm cá nhân', icon:'🎤', desc:'Bé chọn 1 điều bé tin (VD: "Chơi ngoài trời quan trọng hơn xem TV") → Giải thích lý do, ví dụ và lợi ích!', type:'ai_open', prompt:'Bé trình bày quan điểm cá nhân với lý do, ví dụ, lợi ích. Bé viết:', parentApprove:true },
+];
+
+const PHASE_COLORS = ['', 'phase-1', 'phase-2', 'phase-3'];
+const PHASE_LABELS = ['', 'Giai đoạn 1', 'Giai đoạn 2', 'Giai đoạn 3'];
+
+// ====================== QUẢN LÝ STATE (THỜI GIAN THỰC) ======================
+let state = {
+  completedCount: 0,       // Số ngày đã hoàn thành (bắt đầu từ 0)
+  lastCompletedDate: null, // Lưu ngày thực tế hoàn thành gần nhất
+  scores: {},
+  approved: {}
+};
+
+let viewingDay = 1; // Biến tạm để biết UI đang hiển thị Ngày số mấy
+
+// Lấy chuỗi ngày tháng năm hiện tại (thời gian thực)
+function getTodayStr() {
+  const now = new Date();
+  return `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+}
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem('finfin_state_v2'); 
+    if (saved) {
+      state = JSON.parse(saved);
+    } else {
+      state = { completedCount: 0, lastCompletedDate: null, scores: {}, approved: {} };
+      saveState();
+    }
+  } catch(e) {
+    state = { completedCount: 0, lastCompletedDate: null, scores: {}, approved: {} };
+  }
+}
+
+function saveState() {
+  localStorage.setItem('finfin_state_v2', JSON.stringify(state));
+}
+
+// ====================== ĐIỀU HƯỚNG CƠ BẢN ======================
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+  
+  document.getElementById('page-' + pageId).classList.add('active');
+  
+  const tabs = document.querySelectorAll('.tab-btn');
+  if (pageId === 'map') tabs[0].classList.add('active');
+  if (pageId === 'mission') tabs[1].classList.add('active');
+  if (pageId === 'scorecard') tabs[2].classList.add('active');
+
+  if (pageId === 'scorecard') renderScorecard();
+}
+
+function openLocation(locId) {
+  const info = document.getElementById('locationInfo');
+  const name = document.getElementById('locName');
+  const desc = document.getElementById('locDesc');
+
+  info.style.display = 'block';
+  if(locId === 'hanoi') {
+    name.textContent = '📍 Hà Nội';
+    desc.textContent = 'Bé đã mở khóa thủ đô Hà Nội! Hãy tiếp tục hoàn thành các nhiệm vụ để khám phá những vùng đất mới nhé!';
+  }
+}
+
+// ====================== RENDER UI ======================
+function init() {
+  loadState();
+  
+  const todayStr = getTodayStr();
+  
+  // Xác định ngày sẽ mở trên màn hình khi load trang
+  if (state.lastCompletedDate === todayStr) {
+    viewingDay = state.completedCount > 0 ? state.completedCount : 1;
+  } else {
+    viewingDay = Math.min(state.completedCount + 1, 21);
+  }
+
+  renderMap();
+  renderMission();
+  renderScorecard();
+  
+  console.log('%c✅ FinFin Minigame đã khởi tạo thành công!', 'color:#0277BD; font-weight:bold; font-size:14px');
+}
+
+function renderMap() {
+  const grid = document.getElementById('dayGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+
+  const todayStr = getTodayStr();
+  const isTodayDone = (state.lastCompletedDate === todayStr);
+
+  // Hiện note sau khi hoàn thành ngày đầu tiên
+  const doneNote = document.getElementById('todayDoneNote');
+    if (doneNote) {
+      doneNote.style.display = isTodayDone ? 'block' : 'none';
+    }
+
+  for(let d = 1; d <= 21; d++) {
+    const dot = document.createElement('div');
+    dot.className = 'day-dot';
+    const phase = d <= 7 ? 1 : d <= 14 ? 2 : 3;
+    const colors = ['','#0277BD','#6A1B9A','#C62828'];
+
+    if (d <= state.completedCount) {
+      dot.classList.add('done');
+      dot.style.background = colors[phase];
+      dot.style.borderColor = colors[phase];
+    } 
+    else if (d === state.completedCount + 1 && !isTodayDone) {
+      dot.classList.add('active');
+    } 
+    else {
+      dot.classList.add('locked');
+    }
+
+    dot.textContent = d;
+    dot.title = MISSIONS[d-1].title;
+
+    dot.onclick = () => {
+      if (d <= state.completedCount || (d === state.completedCount + 1 && !isTodayDone)) {
+        viewingDay = d;
+        showPage('mission');
+        renderMission();
+      }
+    };
+    grid.appendChild(dot);
+  }
+
+  const streakEl = document.getElementById('streakNum');
+  const doneEl = document.getElementById('doneCount');
+  if(streakEl) streakEl.textContent = state.completedCount;
+  if(doneEl) doneEl.textContent = state.completedCount;
+}
+
+function changeDay(dir) {
+  const todayStr = getTodayStr();
+  const maxAllowed = (state.lastCompletedDate === todayStr) ? state.completedCount : state.completedCount + 1;
+  
+  let nd = viewingDay + dir;
+  if(nd < 1 || nd > Math.min(maxAllowed, 21)) return;
+  viewingDay = nd;
+  renderMission();
+}
+
+function renderMission() {
+  const m = MISSIONS[viewingDay - 1];
+  const isDone = viewingDay <= state.completedCount;
+  const phaseColor = ['','#0277BD','#6A1B9A','#C62828'][m.phase];
+  const todayStr = getTodayStr();
+  const canDoToday = (viewingDay === state.completedCount + 1) && (state.lastCompletedDate !== todayStr);
+
+  document.getElementById('dayLabel').textContent = `Ngày ${viewingDay} / 21`;
+
+  // HTML riêng cho từng loại minigame
+  let gameHTML = '';
+  if(m.type==='find_wrong') {
+    gameHTML = `<div class="game-area"><p style="margin-bottom:10px;font-weight:700;color:var(--text);">Chọn câu SAI:</p>
+    <div class="choice-grid">
+      <button class="choice-btn" onclick="checkWrong(this,false)">"Cá heo là động vật có vú"</button>
+      <button class="choice-btn" onclick="checkWrong(this,true)">"Đà điểu là loài chim biết bay cao nhất"</button>
+      <button class="choice-btn" onclick="checkWrong(this,false)">"Mặt Trời là một ngôi sao"</button>
+    </div>
+    <div id="wrongFeedback" style="margin-top:10px;display:none;"></div></div>`;
+  } else if(m.type==='drag_drop') {
+    gameHTML = `<div class="game-area">
+    <div style="background:var(--sky-pale);border-radius:10px;padding:1rem;margin-bottom:0.75rem;font-size:0.92rem;line-height:1.8;">
+    "Lan đến <span id="dropSlot1" class="drop-slot" style="display:inline-block;min-width:100px;padding:2px 8px;" ondragover="event.preventDefault()" ondrop="dropWord(event,'dropSlot1','Lan đi đâu')">____</span> vào buổi sáng. Bạn ấy thấy một điều rất bất thường. Nhưng câu chuyện không nói rõ điều này làm người đọc không hiểu lý do."
+    </div>
+    <p style="font-size:0.88rem;color:var(--text2);margin-bottom:8px;">Kéo mảnh ghép đúng vào chỗ trống:</p>
+    <div class="drag-area">
+      <div class="drag-chip" draggable="true" ondragstart="drag(event,'Lan thấy ai')">Lan thấy ai</div>
+      <div class="drag-chip" draggable="true" ondragstart="drag(event,'Lan đi đâu')">Lan đi đâu</div>
+      <div class="drag-chip" draggable="true" ondragstart="drag(event,'Lan ăn gì')">Lan ăn gì</div>
+    </div>
+    <div id="dropFeedback" style="margin-top:10px;display:none;"></div></div>`;
+  } else if(m.type==='fake_news') {
+    gameHTML = `<div class="game-area">
+    <div style="background:#FFF8E1;border:1.5px solid var(--gold);border-radius:10px;padding:1rem;margin-bottom:0.75rem;font-style:italic;">"Uống 50 cốc nước cam sẽ giúp cao thêm 10cm trong 1 tuần."</div>
+    <div style="display:flex;gap:10px;justify-content:center;margin-bottom:0.75rem;">
+      <button class="choice-btn" style="background:#FFEBEE;border-color:#EF5350;" onclick="fakeNewsChoice(false)">🚫 NGHI NGỜ</button>
+      <button class="choice-btn" style="background:var(--green-pale);border-color:var(--green);" onclick="fakeNewsChoice(true)">✅ TIN</button>
+    </div>
+    <div id="fakeReason" style="display:none;margin-top:10px;">
+    <p style="font-weight:700;margin-bottom:8px;">Tại sao bé nghi ngờ? Chọn lý do:</p>
+    <div class="choice-grid">
+      <button class="choice-btn" onclick="selectReason(this)">🔍 Không có bằng chứng</button>
+      <button class="choice-btn" onclick="selectReason(this)">📢 Quá phóng đại</button>
+      <button class="choice-btn" onclick="selectReason(this)">❌ Trái với sự thật</button>
+    </div></div>
+    <div id="fakeResult" style="display:none;margin-top:10px;"></div></div>`;
+  } else if(m.type==='evidence') {
+    gameHTML = `<div class="game-area">
+    <div style="background:var(--amber-pale);border:1.5px solid var(--gold);border-radius:10px;padding:0.85rem;margin-bottom:0.75rem;">⚖️ "Bạn Nam chắc là người làm rơi vỡ chậu hoa."</div>
+    <p style="font-size:0.88rem;color:var(--text2);margin-bottom:8px;">Chọn 2 bằng chứng hợp lý nhất:</p>
+    <div class="evidence-grid" id="evidenceGrid">
+      <div class="evidence-card" onclick="toggleEvidence(this,'wrong')">👣 Vết chân Nam gần chậu</div>
+      <div class="evidence-card" onclick="toggleEvidence(this,'wrong')">🧤 Nam cầm găng tay đất</div>
+      <div class="evidence-card" onclick="toggleEvidence(this,'correct')">💨 Gió thổi mạnh ở cửa sổ</div>
+      <div class="evidence-card" onclick="toggleEvidence(this,'correct')">🐱 Con mèo vừa chạy qua</div>
+      <div class="evidence-card" onclick="toggleEvidence(this,'wrong')">😴 Nam đang ngủ trong lớp</div>
+    </div>
+    <div id="evidenceResult" style="margin-top:10px;display:none;"></div>
+    <button class="btn-primary" style="display:block;margin:10px auto;" onclick="checkEvidence()">Kiểm tra</button></div>`;
+  } else if(m.type==='experiment') {
+    gameHTML = `<div class="game-area">
+    <div style="text-align:center;font-size:3rem;margin-bottom:0.75rem;" id="expAnim">🏀 + 💧 = ?</div>
+    <p style="text-align:center;font-size:0.92rem;color:var(--text2);margin-bottom:0.75rem;">"Điều gì xảy ra nếu thả quả bóng cao su vào nước?"</p>
+    <div class="choice-grid">
+      <button class="choice-btn" onclick="checkExp(this,true)">🌊 Bóng nổi trên mặt nước</button>
+      <button class="choice-btn" onclick="checkExp(this,false)">⬇️ Bóng chìm xuống đáy</button>
+      <button class="choice-btn" onclick="checkExp(this,false)">✨ Bóng tự phát sáng</button>
+    </div>
+    <div id="expResult" style="margin-top:10px;display:none;"></div></div>`;
+  } else if(m.type==='pros_cons') {
+    gameHTML = `<div class="game-area">
+    <p style="margin-bottom:0.75rem;font-weight:700;">Bấm vào thẻ để xem ưu/nhược điểm, rồi chọn!</p>
+    <div class="pros-cons">
+      <div>
+        <p style="font-weight:700;text-align:center;margin-bottom:8px;color:var(--sky);">📺 Xem video</p>
+        <div id="pcA" style="display:none;">
+        <div class="pc-card pro"><div class="pc-title">✅ Ưu điểm</div><div class="pc-item">🎉 Giải trí nhanh</div><div class="pc-item">🚀 Không cần chuẩn bị</div><div class="pc-item">😄 Vui và dễ</div></div>
+        <div class="pc-card con" style="margin-top:8px;"><div class="pc-title">⚠️ Hạn chế</div><div class="pc-item">⏰ Dễ xem quá lâu</div><div class="pc-item">💤 Ít vận động trí óc</div><div class="pc-item">👁️ Ảnh hưởng mắt</div></div></div>
+        <button class="btn-secondary" style="width:100%;margin-bottom:6px;" onclick="togglePC('A')">Lật xem</button>
+        <button class="choice-btn" onclick="choosePlan(this,'A')">Chọn A</button>
+      </div>
+      <div>
+        <p style="font-weight:700;text-align:center;margin-bottom:8px;color:var(--purple);">🧩 Chơi xếp hình</p>
+        <div id="pcB" style="display:none;">
+        <div class="pc-card pro"><div class="pc-title">✅ Ưu điểm</div><div class="pc-item">🧠 Rèn trí thông minh</div><div class="pc-item">⏳ Tăng kiên nhẫn</div><div class="pc-item">👀 Không hại mắt</div></div>
+        <div class="pc-card con" style="margin-top:8px;"><div class="pc-title">⚠️ Hạn chế</div><div class="pc-item">📦 Cần setup</div><div class="pc-item">😕 Chơi một mình hơi buồn</div><div class="pc-item">⌛ Mất thời gian hơn</div></div></div>
+        <button class="btn-secondary" style="width:100%;margin-bottom:6px;" onclick="togglePC('B')">Lật xem</button>
+        <button class="choice-btn" onclick="choosePlan(this,'B')">Chọn B</button>
+      </div>
+    </div>
+    <div id="pcResult" style="margin-top:10px;display:none;"></div></div>`;
+  } else if(m.type==='court') {
+    gameHTML = `<div class="game-area">
+    <div style="background:var(--purple-pale);border:1.5px solid var(--purple-light);border-radius:10px;padding:0.85rem;margin-bottom:0.75rem;">⚖️ Bạn Gấu bị buộc tội "ăn hết bánh". Hãy bảo vệ Gấu!</div>
+    <p style="font-size:0.88rem;color:var(--text2);margin-bottom:8px;">Chọn 2 bằng chứng để bảo vệ Gấu:</p>
+    <div class="evidence-grid" id="courtGrid">
+      <div class="evidence-card" onclick="toggleCourt(this,'correct')">🐾 Vết chân mèo gần bánh</div>
+      <div class="evidence-card" onclick="toggleCourt(this,'correct')">📚 Gấu đang ở thư viện</div>
+      <div class="evidence-card" onclick="toggleCourt(this,'wrong')">🍰 Gấu rất thích bánh</div>
+      <div class="evidence-card" onclick="toggleCourt(this,'wrong')">😋 Gấu đang chép miệng</div>
+      <div class="evidence-card" onclick="toggleCourt(this,'correct')">🐱 Cửa tủ bị mèo cào</div>
+    </div>
+    <div id="courtResult" style="margin-top:10px;display:none;"></div>
+    <button class="btn-primary" style="display:block;margin:10px auto;" onclick="checkCourt()">Bảo vệ Gấu!</button></div>`;
+  } else if(m.type==='compare') {
+    gameHTML = `<div class="game-area">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:0.75rem;text-align:center;">
+      <div style="font-size:2.5rem;">🚲</div><div style="font-size:2.5rem;">🛵</div>
+      <div style="font-weight:700;">Xe đạp</div><div style="font-weight:700;">Xe máy</div>
+    </div>
+    <p style="font-size:0.9rem;color:var(--text2);margin-bottom:0.75rem;">Viết điểm giống và khác của 2 xe này:</p></div>`;
+  } else if(m.type==='mind_map') {
+    gameHTML = `<div class="game-area">
+    <div style="background:var(--sky-pale);border-radius:12px;padding:1rem;margin-bottom:0.75rem;">
+    <div style="text-align:center;font-weight:700;margin-bottom:0.75rem;color:var(--sky);">🗺️ Bản đồ tư duy</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div style="background:#fff;border-radius:10px;padding:8px;border:1.5px solid var(--sky-light);">
+        <div style="font-size:0.8rem;font-weight:700;color:var(--sky);margin-bottom:4px;">🔵 Gì? (Là gì?)</div>
+        <textarea class="response-area" style="min-height:60px;font-size:0.85rem;" placeholder="Chủ đề là gì?"></textarea>
+      </div>
+      <div style="background:#fff;border-radius:10px;padding:8px;border:1.5px solid var(--green-light);">
+        <div style="font-size:0.8rem;font-weight:700;color:var(--green);margin-bottom:4px;">🟢 Ở đâu?</div>
+        <textarea class="response-area" style="min-height:60px;font-size:0.85rem;" placeholder="Ở đâu?"></textarea>
+      </div>
+      <div style="background:#fff;border-radius:10px;padding:8px;border:1.5px solid var(--gold);">
+        <div style="font-size:0.8rem;font-weight:700;color:var(--amber);margin-bottom:4px;">🟡 Tại sao?</div>
+        <textarea class="response-area" style="min-height:60px;font-size:0.85rem;" placeholder="Tại sao quan trọng?"></textarea>
+      </div>
+      <div style="background:#fff;border-radius:10px;padding:8px;border:1.5px solid var(--purple-light);">
+        <div style="font-size:0.8rem;font-weight:700;color:var(--purple);margin-bottom:4px;">🟣 Nếu… thì sao?</div>
+        <textarea class="response-area" style="min-height:60px;font-size:0.85rem;" placeholder="Hệ quả có thể xảy ra?"></textarea>
+      </div>
+    </div></div></div>`;
+  } else if(m.type==='mystery_box') {
+    gameHTML = `<div class="game-area">
+    <div style="text-align:center;font-size:4rem;cursor:pointer;" onclick="revealHint()" id="boxAnim">📦</div>
+    <div id="hintArea" style="display:none;background:var(--amber-pale);border:1.5px solid var(--gold);border-radius:10px;padding:1rem;margin-top:0.75rem;">
+      <p style="font-weight:700;margin-bottom:6px;">💡 Gợi ý:</p>
+      <ul style="color:var(--text2);font-size:0.92rem;line-height:1.8;list-style:none;padding:0;">
+        <li>🔊 Khi lắc: phát ra tiếng lạch cạch nhẹ</li>
+        <li>⚖️ Trọng lượng: khá nhẹ</li>
+        <li>🟡 Màu sắc: vàng hoặc cam</li>
+        <li>🍊 Mùi: có mùi thơm dịu</li>
+      </ul>
+    </div>
+    <p style="font-size:0.85rem;color:var(--text3);text-align:center;margin-top:0.5rem;">Bấm vào hộp để xem gợi ý!</p></div>`;
+  }
+
+  // Quản lý trạng thái nút bấm phía dưới
+  let actionBottomHTML = '';
+  if (isDone) {
+    actionBottomHTML = `
+      <div class="complete-banner show" style="margin-top:15px;">
+        <h3>🎉 Hoàn thành xuất sắc!</h3>
+        <p>Bé đã hoàn thành nhiệm vụ này rồi!</p>
+      </div>`;
+  } else if (canDoToday) {
+    actionBottomHTML = `
+      <div class="btn-row">
+        <button class="btn-primary" onclick="markDone()" style="background:var(--amber);">
+          ✅ Hoàn thành nhiệm vụ hôm nay
+        </button>
+      </div>`;
+  } else {
+    actionBottomHTML = `<div class="parent-note">⏳ Bé hãy đợi đến ngày mai để làm nhiệm vụ này nhé!</div>`;
+  }
+
+  const cont = document.getElementById('missionContent');
+  cont.innerHTML = `
+    <div class="mission-card">
+      <div class="mission-icon">${m.icon}</div>
+      <span class="phase-label ${PHASE_COLORS[m.phase]}" style="background:${phaseColor}22;color:${phaseColor};">${PHASE_LABELS[m.phase]}</span>
+      <h3>${m.title}</h3>
+      <p class="desc">${m.desc}</p>
+      ${gameHTML}
+    ${['ai_open','compare','mind_map','mystery_box'].includes(m.type) ? `
+      <div class="ai-section">
+        <h4>🤖 FinFin AI đánh giá câu trả lời</h4>
+        <div class="ai-question" id="aiQuestion">Đang tạo câu hỏi gợi ý...</div>
+        <textarea class="response-area" id="childAnswer" placeholder="Bé viết câu trả lời vào đây..."></textarea>
+        <div class="btn-row">
+          <button class="btn-secondary" onclick="startRecording()" id="recordBtn">🎤 Nhấn để nói</button>
+          <button class="btn-secondary" onclick="cancelRecording()" id="cancelRecordBtn" style="display:none; background:#EF5350; color:white; border-color:#EF5350;">🛑 Hủy ghi âm</button>
+          <button class="btn-secondary" onclick="generateQuestion()">Câu hỏi khác 🔄</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn-primary" onclick="submitAnswer()" id="submitBtn">Gửi câu trả lời ✉️</button>
+        </div>
+        <div class="ai-feedback" id="aiFeedback"></div>
+      </div>` : ''}
+      ${m.parentApprove ? `<div class="parent-note">👨‍👩‍👧 <strong>Ba mẹ xét duyệt:</strong> Nhiệm vụ này cần ba mẹ xác nhận.</div>` : ''}
+      ${actionBottomHTML}
+    </div>`;
+
+  if(['ai_open','compare','mind_map','mystery_box'].includes(m.type)) generateQuestion();
+}
+
+function markDone() {
+  const todayStr = getTodayStr();
+  
+  if (state.lastCompletedDate === todayStr) {
+    alert("Bé đã hoàn thành nhiệm vụ hôm nay rồi! Hãy nghỉ ngơi và quay lại vào ngày mai nhé.");
+    return;
+  }
+
+  if (state.completedCount < 21) {
+    state.completedCount++;
+    state.lastCompletedDate = todayStr;
+    saveState();
+    
+    renderMap();
+    renderMission();
+    renderScorecard();
+    
+    showModal('🎉 Chúc mừng bé!', 
+      `Bé đã hoàn thành xuất sắc nhiệm vụ số ${state.completedCount}! Hãy duy trì thói quen này và quay lại vào ngày mai nhé!`);
+  }
+}
+
+// ====================== SCORECARD PAGE ======================
+function renderScorecard() {
+  const tbody = document.getElementById('scoreTbody');
+  if(!tbody) return;
+  tbody.innerHTML = '';
+  let total20 = 0, totalDone = 0;
+  
+  for(let phase=1; phase<=3; phase++){
+    const tr = document.createElement('tr');
+    tr.className = 'phase-header';
+    tr.innerHTML = `<td colspan="7">${PHASE_LABELS[phase]} (Ngày ${phase===1?'1–7':phase===2?'8–14':'15–21'})</td>`;
+    tbody.appendChild(tr);
+    
+    for(let d=(phase-1)*7+1; d<=phase*7; d++){
+      const m = MISSIONS[d-1];
+      const sc = state.scores[d] || {};
+      const isDone = d <= state.completedCount;
+      
+      const tot = Number(sc.complete || 0) + Number(sc.logic || 0) + Number(sc.initiative || 0);
+      total20 += tot; 
+      if(isDone) totalDone++;
+      
+      const row = document.createElement('tr');
+      row.innerHTML = `
+      <td style="font-weight:700;color:${['','#0277BD','#6A1B9A','#C62828'][phase]};">${d}</td>
+      <td style="text-align:left;font-size:0.83rem;">${m.title}</td>
+      <td><input class="score-input" type="number" min="0" max="10" value="${sc.complete||0}" onchange="updateScore(${d},'complete',this.value)"></td>
+      <td><input class="score-input" type="number" min="0" max="5" value="${sc.logic||0}" onchange="updateScore(${d},'logic',this.value)"></td>
+      <td><input class="score-input" type="number" min="0" max="5" value="${sc.initiative||0}" onchange="updateScore(${d},'initiative',this.value)"></td>
+      <td class="total-cell">${tot}</td>
+      <td>${m.parentApprove?`<button class="approve-btn ${state.approved[d]?'approved':''}" onclick="approve(${d},this)">${state.approved[d]?'✅':'Duyệt'}</button>`:'<span style="color:var(--text3);font-size:0.8rem;">AI</span>'}</td>`;
+      tbody.appendChild(row);
+    }
+  }
+
+  const bar = document.getElementById('summaryBar');
+  const avg = (totalDone > 0 ? Math.round(total20/totalDone) : 0);
+  if(bar) {
+    bar.innerHTML = `
+    <div class="summary-stat"><div class="num">${totalDone}</div><div class="lbl">Ngày hoàn thành</div></div>
+    <div class="summary-stat"><div class="num">${total20}</div><div class="lbl">Tổng điểm tích lũy</div></div>
+    <div class="summary-stat"><div class="num">${avg}</div><div class="lbl">Điểm trung bình/ngày</div></div>
+    <div class="summary-stat"><div class="num" style="color:var(--amber);">${Math.round(totalDone/21*100)}%</div><div class="lbl">Tiến độ hoàn thành</div></div>`;
+  }
+}
+
+function updateScore(day,field,val) {
+  if(!state.scores[day]) state.scores[day]={complete:0,logic:0,initiative:0};
+  state.scores[day][field]=parseInt(val)||0;
+  saveState(); 
+  renderScorecard();
+}
+
+function approve(day,btn) {
+  state.approved[day]=!state.approved[day];
+  btn.textContent=state.approved[day]?'✅':'Duyệt';
+  btn.className='approve-btn'+(state.approved[day]?' approved':'');
+  saveState();
+}
+
+function printScorecard() { window.print(); }
+function exportCSV() {
+  let csv='Ngày,Nhiệm vụ,Hoàn thành,Logic,Chủ động,Tổng\n';
+  MISSIONS.forEach((m,i)=>{
+    const sc=state.scores[i+1]||{};
+    const tot = Number(sc.complete || 0) + Number(sc.logic || 0) + Number(sc.initiative || 0);                                    
+    csv+=`${i+1},"${m.title}",${sc.complete||0},${sc.logic||0},${sc.initiative||0},${tot}\n`;
+  });
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);
+  a.download='finfin_scorecard.csv';
+  a.click();
+}
+
+// ====================== GAME LOGIC & AI ======================
+function revealHint() {
+  document.getElementById('hintArea').style.display='block';
+  document.getElementById('boxAnim').textContent='🔍';
+}
+function togglePC(x) {
+  const el = document.getElementById('pc'+x);
+  el.style.display = el.style.display==='none'?'block':'none';
+}     
+function choosePlan(btn, choice) {
+  document.getElementById('pcResult').style.display='block';
+  document.getElementById('pcResult').innerHTML=`<div style="background:var(--green-pale);border-radius:10px;padding:0.85rem;border:1.5px solid var(--green-light);color:var(--green);font-weight:700;">🌟 Bé đã biết cân nhắc ưu – nhược điểm. Đây là tư duy phản biện rất tốt! (Chọn: ${choice==='A'?'Xem video':'Chơi xếp hình'})</div>`;
+  completeInteraction();
+}
+function fakeNewsChoice(believe) {
+  if(!believe) {
+    document.getElementById('fakeReason').style.display='block';
+  } else {
+    document.getElementById('fakeResult').style.display='block';
+    document.getElementById('fakeResult').innerHTML=`<div style="background:#FFEBEE;border-radius:10px;padding:0.75rem;color:var(--red);">🤔 Hm, bé hãy suy nghĩ lại. Số liệu này nghe có vẻ quá phóng đại!</div>`;
+  }
+}
+function selectReason(btn) {
+  document.getElementById('fakeResult').style.display='block';
+  document.getElementById('fakeResult').innerHTML=`<div style="background:var(--green-pale);border-radius:10px;padding:0.75rem;color:var(--green);font-weight:700;">🏆 Đúng rồi! Bé đã biết nghi ngờ thông tin chưa có bằng chứng xác thực!</div>`;
+  completeInteraction();
+}
+function checkWrong(btn, isWrong) {
+  document.querySelectorAll('.choice-btn').forEach(b=>b.disabled=true);
+  if(isWrong) {
+    btn.classList.add('correct');
+    document.getElementById('wrongFeedback').style.display='block';
+    document.getElementById('wrongFeedback').innerHTML='<div style="background:var(--green-pale);border-radius:10px;padding:0.75rem;color:var(--green);font-weight:700;">🎯 Chính xác! Đà điểu là loài chim KHÔNG biết bay!</div>';
+    completeInteraction();
+  } else {
+    btn.classList.add('wrong');
+    document.getElementById('wrongFeedback').style.display='block';
+    document.getElementById('wrongFeedback').innerHTML='<div style="background:#FFEBEE;border-radius:10px;padding:0.75rem;color:var(--red);">Hmm, câu này đúng đấy bé ơi! Hãy thử lại!</div>';
+  }
+}
+function drag(e,val) { e.dataTransfer.setData('text',val); }
+function dropWord(e,slotId,correct) {
+  e.preventDefault();
+  const val = e.dataTransfer.getData('text');
+  const slot = document.getElementById(slotId);
+  slot.textContent = val;
+  slot.classList.remove('filled','wrong');
+  if(val===correct) { slot.classList.add('filled'); document.getElementById('dropFeedback').style.display='block'; document.getElementById('dropFeedback').innerHTML='<div style="background:var(--green-pale);border-radius:10px;padding:0.75rem;color:var(--green);font-weight:700;">🧩 Hoàn toàn đúng! "Lan đi đâu" là mảnh ghép còn thiếu!</div>'; completeInteraction(); }
+  else { slot.classList.add('wrong'); }
+}
+let selEvidence=[];
+function toggleEvidence(el,type) {
+  el.dataset.type=type;
+  if(el.classList.contains('selected')) { el.classList.remove('selected'); selEvidence=selEvidence.filter(e=>e!==el); }
+  else if(selEvidence.length<2) { el.classList.add('selected'); selEvidence.push(el); }
+}
+function checkEvidence() {
+  if(selEvidence.length<2){alert('Chọn 2 bằng chứng nhé!');return;}
+  const correct=selEvidence.every(e=>e.dataset.type==='correct');
+  document.getElementById('evidenceResult').style.display='block';
+  document.getElementById('evidenceResult').innerHTML=correct
+    ?'<div style="background:var(--green-pale);border-radius:10px;padding:0.75rem;color:var(--green);font-weight:700;">🔬 Xuất sắc! Gió và mèo mới là bằng chứng hợp lý!</div>'
+    :'<div style="background:#FFEBEE;border-radius:10px;padding:0.75rem;color:var(--red);">Hm, bằng chứng đó chứng minh Nam làm đấy. Hãy chọn lại!</div>';
+  if(correct) completeInteraction();
+}
+let selCourt=[];
+function toggleCourt(el,type) {
+  el.dataset.type=type;
+  if(el.classList.contains('selected')) { el.classList.remove('selected'); selCourt=selCourt.filter(e=>e!==el); }
+  else if(selCourt.length<2) { el.classList.add('selected'); selCourt.push(el); }
+}
+function checkCourt() {
+  if(selCourt.length<2){alert('Chọn 2 bằng chứng nhé!');return;}
+  const correct=selCourt.filter(e=>e.dataset.type==='correct').length>=2;
+  document.getElementById('courtResult').style.display='block';
+  document.getElementById('courtResult').innerHTML=correct
+    ?'<div style="background:var(--green-pale);border-radius:10px;padding:0.75rem;color:var(--green);font-weight:700;">⚖️ Gấu được tha bổng! Bé là luật sư xuất sắc!</div>'
+    :'<div style="background:#FFEBEE;border-radius:10px;padding:0.75rem;color:var(--red);">Bằng chứng chưa đủ thuyết phục! Thử chọn lại nhé!</div>';
+  if(correct) completeInteraction();
+}
+function checkExp(btn, correct) {
+  document.querySelectorAll('.choice-btn').forEach(b=>b.disabled=true);
+  btn.classList.add(correct?'correct':'wrong');
+  document.getElementById('expResult').style.display='block';
+  if(correct) { document.getElementById('expAnim').textContent='🏀🌊 Bóng nổi!'; document.getElementById('expResult').innerHTML='<div style="background:var(--green-pale);border-radius:10px;padding:0.75rem;color:var(--green);font-weight:700;">🧪 Chính xác! Bóng cao su nhẹ hơn nước nên nổi trên mặt nước!</div>'; completeInteraction(); }
+  else document.getElementById('expResult').innerHTML='<div style="background:#FFEBEE;border-radius:10px;padding:0.75rem;color:var(--red);">Hãy nghĩ lại về tính chất của bóng và nước nhé!</div>';
+}
+function completeInteraction() {}
+
+async function generateQuestion() {
+  const m = MISSIONS[viewingDay-1];
+  const qEl = document.getElementById('aiQuestion');
+  if(!qEl) return;
+  qEl.innerHTML = '<div class="ai-loading"><div class="dot-spin"><span></span><span></span><span></span></div> FinFin đang nghĩ câu hỏi...</div>';
+  try {
+    const res = await fetch(`https://script.google.com/macros/s/AKfycbzn2qOX5fyfOHBvfzYUFyy5NOH63w9vMcyrVoh2uTc--ZPKNELrYK_n6UYDEaFFiSN4/exec`, {
+      method: 'POST', 
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ 
+        contents: [{ 
+            parts: [{ text: `Tôi là FFAI, trợ lý AI vui vẻ cho trẻ em 6-12 tuổi học tư duy phản biện. Tạo 1 câu hỏi gợi ý ngắn gọn bằng tiếng Việt (dưới 40 từ) phù hợp với nhiệm vụ: "${m.title}". Mô tả: ${m.desc}. Chỉ trả về câu hỏi, không giải thích.` }] 
+        }],
+        generationConfig: { maxOutputTokens: 200 }
+      })
+    });
+    const data = await res.json();
+    qEl.textContent = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Bé hãy chia sẻ suy nghĩ của mình!';
+  } catch(e) {
+    qEl.textContent = 'Bé hãy chia sẻ câu trả lời thật chi tiết nhé!';
+  }
+}
+
+async function submitAnswer() {
+  const m = MISSIONS[viewingDay-1];
+  const ans = document.getElementById('childAnswer')?.value?.trim();
+  if(!ans) { alert('Bé hãy viết câu trả lời trước nhé!'); return; }
+  const fb = document.getElementById('aiFeedback');
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true; btn.textContent = 'Đang đánh giá...';
+  fb.className = 'ai-feedback show';
+  fb.innerHTML = '<div class="ai-loading"><div class="dot-spin"><span></span><span></span><span></span></div> FinFin đang đọc câu trả lời của bé...</div>';
+  try {
+    const res = await fetch(`https://script.google.com/macros/s/AKfycbzn2qOX5fyfOHBvfzYUFyy5NOH63w9vMcyrVoh2uTc--ZPKNELrYK_n6UYDEaFFiSN4/exec`, {
+      method: 'POST', 
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ 
+        contents: [{ 
+            parts: [{ text: `Bạn là FinFin, trợ lý AI dạy tư duy phản biện cho trẻ em Việt Nam 6-12 tuổi. Đánh giá câu trả lời sau theo format JSON:\n{"score_complete":8,"score_logic":4,"score_initiative":3,"emoji":"🌟","praise":"lời khen ngắn","suggestion":"gợi ý cải thiện ngắn","total":15}\nNhiệm vụ: ${m.title}\nCâu trả lời của bé: "${ans}"\nChỉ trả về JSON, không markdown.` }] 
+        }],
+        generationConfig: { 
+            maxOutputTokens: 300,
+            responseMimeType: "application/json" // Ép Gemini trả về chuẩn JSON
+        }
+      })
+    });
+    const data = await res.json();
+    let txt = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+    txt = txt.replace(/```json|```/g,'').trim();
+    const j = JSON.parse(txt);
+    fb.innerHTML = `
+    <div style="font-size:1.8rem;text-align:center;margin-bottom:0.5rem;">${j.emoji||'⭐'}</div>
+    <div class="score-row">
+      <span class="score-chip ${j.score_complete>=7?'good':j.score_complete>=5?'ok':'improve'}">✅ Hoàn thành: ${j.score_complete||0}/10</span>
+      <span class="score-chip ${j.score_logic>=4?'good':j.score_logic>=2?'ok':'improve'}">🧠 Logic: ${j.score_logic||0}/5</span>
+      <span class="score-chip ${j.score_initiative>=4?'good':j.score_initiative>=2?'ok':'improve'}">🙋 Chủ động: ${j.score_initiative||0}/5</span>
+    </div>
+    <p style="font-weight:700;color:var(--green);margin:0.5rem 0 0.25rem;">${j.praise||'Làm tốt lắm!'}</p>
+    <p style="color:var(--text2);font-size:0.9rem;">${j.suggestion||''}</p>
+    <p style="font-size:1rem;font-weight:800;color:var(--amber);margin-top:0.5rem;">Tổng: ${j.total||0}/20 ⭐</p>`;
+    state.scores[viewingDay] = {
+    complete: Number(j.score_complete) || 0, 
+    logic: Number(j.score_logic) || 0, 
+    initiative: Number(j.score_initiative) || 0, 
+    total: Number(j.total) || 0
+};
+    saveState();
+  } catch(e) {
+    console.error(e);
+    fb.innerHTML = '<p style="color:var(--text2);">Không thể kết nối AI. Hãy thử lại!</p>';
+  }
+  btn.disabled=false; btn.textContent='Gửi câu trả lời ✉️';
+}
+
+function showModal(title, msg) {
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalMsg').textContent=msg;
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal() { document.getElementById('modal').classList.remove('show'); }
+
+// ====================== CHỨC NĂNG GHI ÂM (SPEECH TO TEXT) ======================
+let recognition = null;
+let recordingTimeout = null;
+
+function startRecording() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  
+  if (!SpeechRecognition) {
+    alert("Trình duyệt của bạn không hỗ trợ tính năng nhận diện giọng nói (Hãy thử dùng Chrome hoặc Edge nhé).");
+    return;
+  }
+
+  // Khởi tạo recognition nếu chưa có
+  if (!recognition) {
+    recognition = new SpeechRecognition();
+    recognition.lang = 'vi-VN';
+    recognition.interimResults = false;
+    recognition.continuous = false;
+  }
+
+  const btn = document.getElementById('recordBtn');
+  const cancelBtn = document.getElementById('cancelRecordBtn');
+  const output = document.getElementById('childAnswer');
+
+  // Bắt đầu ghi âm
+  recognition.start();  
+  
+  // Cập nhật giao diện
+  btn.disabled = true;
+  btn.textContent = "🎙️ Đang nghe (20s)...";
+  btn.style.background = "var(--amber)";
+  btn.style.color = "#fff";
+  cancelBtn.style.display = "inline-block"; // Hiện nút hủy
+
+  // Giới hạn thời gian 20 giây
+  recordingTimeout = setTimeout(() => {
+    if (recognition) {
+      recognition.stop(); // Tự động dừng và lấy kết quả sau 20s
+      resetRecordingUI();
+    }
+  }, 20000);
+
+  recognition.onresult = event => {
+    const transcript = event.results[0][0].transcript;
+    if (output.value.trim() !== "") {
+      output.value += " " + transcript;
+    } else {
+      output.value = transcript;
+    }
+    clearTimeout(recordingTimeout);
+    resetRecordingUI();
+  };
+
+  recognition.onend = () => {
+    clearTimeout(recordingTimeout);
+    resetRecordingUI();
+  };
+
+  recognition.onerror = event => {
+    console.error("Nhận diện lỗi:", event.error);
+    clearTimeout(recordingTimeout);
+    resetRecordingUI();
+    // Bỏ qua thông báo lỗi nếu người dùng chủ động bấm hủy
+    if (event.error !== 'aborted') {
+      alert("Có lỗi xảy ra khi ghi âm. Hãy thử lại nhé!");
+    }
+  };
+}
+
+// Hàm xử lý khi bấm nút Hủy
+function cancelRecording() {
+  if (recognition) {
+    recognition.abort(); // Hủy và vứt bỏ âm thanh đang ghi
+  }
+  if (recordingTimeout) {
+    clearTimeout(recordingTimeout);
+  }
+  resetRecordingUI();
+}
+
+// Hàm reset lại giao diện nút bấm
+function resetRecordingUI() {
+  const btn = document.getElementById('recordBtn');
+  const cancelBtn = document.getElementById('cancelRecordBtn');
+  if (btn) {
+    btn.disabled = false;
+    btn.textContent = "🎤 Nhấn để nói";
+    btn.style.background = "";
+    btn.style.color = "";
+  }
+  if (cancelBtn) {
+    cancelBtn.style.display = "none"; // Ẩn nút hủy đi
+  }
+}
+
+window.onload = init;
+
+// Expose toàn bộ hàm ra window để onClick trong HTML có thể gọi
+window.changeDay = changeDay;
+window.showPage = showPage;
+window.markDone = markDone;
+window.submitAnswer = submitAnswer;
+window.generateQuestion = generateQuestion;
+window.closeModal = closeModal;
+window.renderMission = renderMission;
+window.openLocation = openLocation;
+window.fakeNewsChoice = fakeNewsChoice;
+window.selectReason = selectReason;
+window.checkWrong = checkWrong;
+window.drag = drag;
+window.dropWord = dropWord;
+window.toggleEvidence = toggleEvidence;
+window.checkEvidence = checkEvidence;
+window.toggleCourt = toggleCourt;
+window.checkCourt = checkCourt;
+window.checkExp = checkExp;
+window.togglePC = togglePC;
+window.choosePlan = choosePlan;
+window.revealHint = revealHint;
+window.updateScore = updateScore;
+window.approve = approve;
+window.printScorecard = printScorecard;
+window.exportCSV = exportCSV;
+window.startRecording = startRecording;
+window.cancelRecording = cancelRecording;
+
+</script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinFin Mind • App Tư Duy Phản Biện Cho Trẻ 3-10 Tuổi</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="Image/favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="tail-container overflow-x-hidden">
+
+    <!-- NAVBAR -->
+    <nav class="bg-zinc-950 border-b border-blue-900 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between relative z-50">
+            
+            <div class="flex items-center shrink-0">
+                <a href="index.html">
+                    <img src="Image/logo.png" alt="FinFin Mind" class="h-10 md:h-14 w-auto transition-all duration-300 hover:scale-110">
+                </a>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-10 text-sm font-medium absolute left-1/2 -translate-x-1/2">
+                <a href="muc_tieu.html" class="nav-link text-blue-100 hover:text-white">Mục tiêu</a>
+                <a href="y_tuong_phat_trien.html" class="nav-link text-blue-100 hover:text-white">Ý tưởng phát triển</a>
+                <a href="ke-hoach.html" class="nav-link text-blue-100 hover:text-white">Kế hoạch</a>
+            </div>
+
+            <div class="flex items-center gap-2 md:gap-4">
+                
+                <a href="mini_game.html" class="px-3 py-2 md:px-6 md:py-3 bg-gradient-to-r from-indigo-500 to-blue-500 text-white rounded-[14px] md:rounded-3xl font-bold text-[11px] md:text-sm flex items-center gap-1.5 md:gap-2 hover:scale-105 transition shadow-md whitespace-nowrap">
+                    <i class="fa-solid fa-gamepad"></i> <span class="hidden sm:inline">Mini game</span><span class="sm:hidden">Game</span>
+                </a>
+                
+                <a href="login.html" class="px-3 py-2 md:px-6 md:py-3 border border-zinc-600 md:border-none md:bg-white text-white md:text-blue-950 rounded-[14px] md:rounded-3xl font-bold text-[11px] md:text-sm hover:bg-zinc-800 md:hover:bg-blue-100 transition whitespace-nowrap">
+                    Đăng nhập
+                </a>
+
+                <button id="mobile-menu-btn" class="md:hidden text-white text-xl ml-1 focus:outline-none w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/10 transition">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="fixed top-0 right-0 bottom-0 h-[100dvh] w-[65vw] bg-zinc-950 border-l border-zinc-800 z-40 transform translate-x-full transition-transform duration-300 md:hidden flex flex-col justify-start items-start gap-4 pt-24 px-6 shadow-2xl">
+            
+            <a href="muc_tieu.html" class="w-full text-lg text-zinc-400 font-medium hover:text-white border-b border-zinc-800 pb-3">Mục tiêu</a>
+            <a href="y_tuong_phat_trien.html" class="w-full text-lg text-zinc-400 font-medium hover:text-white border-b border-zinc-800 pb-3">Ý tưởng phát triển</a>
+            <a href="ke-hoach.html" class="w-full text-lg text-zinc-400 font-medium hover:text-white border-b border-zinc-800 pb-3">Kế hoạch</a>
+            
+            <a href="#" onclick="alert('Chức năng tải app đang được phát triển!')" class="w-full mt-4 text-center py-3 bg-white text-blue-950 rounded-2xl font-bold text-base shadow-lg">
+                <i class="fa-solid fa-download mr-2"></i> Tải app ngay
+            </a>
+        </div>
+    </nav>
+    
+    <!-- HERO - BIỂN (đồng bộ với login) -->
+    <header class="hero-bg min-h-screen flex items-center relative pb-24">
+        <div class="bubbles"><span></span></div>   <!-- Bong bóng đã bật -->
+
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="pt-32 md:pt-24">
+                <div class="inline-flex items-center gap-2 bg-white/80 backdrop-blur-lg border border-white/50 px-5 py-2 rounded-3xl text-sm mb-6 text-zinc-900 font-medium shadow-md">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    Đang trong giai đoạn Beta
+                </div>
+                
+                <div class="flex justify-center md:justify-start mb-8">
+                    <img src="Image/appicon.png" alt="FinFin Mind App Icon" class="w-28 h-28 md:w-36 md:h-36 rounded-3xl shadow-2xl ring-8 ring-white/60 transition-all duration-500 hover:scale-110 hover:rotate-6">
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-bold tracking-tighter leading-none logo-font gradient-title">
+                    Tư duy phản biện<br>
+                    <span class="text-blue-400">Cho trẻ 3-10 tuổi.</span>
+                </h1>
+                
+                <p class="mt-8 text-xl max-w-lg bg-black/30 backdrop-blur-sm px-5 py-4 rounded-3xl text-white/95 leading-relaxed">
+                    FinFin Mind - Ứng dụng giúp trẻ phát triển tư duy phản biện thông qua hệ thống trò chơi tương tác sinh động. Nền tảng tích hợp chặt chẽ hai phân hệ dành cho trẻ và phụ huynh, cho phép theo dõi tiến bộ một cách trực quan theo thang đo 5 cấp độ rõ ràng và khoa học.
+                </p>
+                
+                <div class="mt-10 flex flex-wrap gap-4">
+                    <button onclick="alert('Đang chuyển hướng đến App Store... (demo)')"
+                            class="flex-1 md:flex-none px-8 py-5 bg-white text-blue-950 rounded-3xl font-semibold text-lg flex items-center justify-center gap-3 hover:scale-105 transition">
+                        <i class="fa-brands fa-apple text-2xl"></i>
+                        App Store
+                    </button>
+                    
+                    <button onclick="alert('Đang chuyển hướng đến Google Play... (demo)')"
+                            class="flex-1 md:flex-none px-8 py-5 bg-white text-blue-950 rounded-3xl font-semibold text-lg flex items-center justify-center gap-3 hover:scale-105 transition">
+                        <i class="fa-brands fa-google-play text-2xl"></i>
+                        Google Play
+                    </button>
+                </div>
+                
+            <div class="mt-12 flex items-center gap-8 text-sm bg-black/40 backdrop-blur-xl border border-white/20 px-6 py-5 rounded-3xl text-white leading-relaxed shadow-xl">
+                <div class="flex items-center gap-4">
+                    <div>
+                        <p class="font-bold text-lg tracking-tight text-white/90 text-[15px]">Đã có hơn <span class="text-emerald-300 font-extrabold">12.450</span> gia đình</p>
+                        <p class="text-white/90 text-[15px]">đang đồng hành cùng con mỗi ngày</p>
+                    </div>
+                </div>
+            </div>
+            </div>
+            
+            <!-- Mockup điện thoại -->
+            <div class="relative flex justify-center">
+                <div class="relative w-[320px]">
+                    <div class="bg-zinc-900 p-3 rounded-[3.5rem] shadow-2xl border border-blue-800/50">
+                        <div class="bg-black rounded-[2.5rem] overflow-hidden border-8 border-zinc-900">
+                            <img src="Image/screen.png" alt="Demo màn hình chính FinFin Mind" class="w-full rounded-3xl demo-img">
+                        </div>
+                    </div>
+                    <div class="absolute -top-6 -right-8 bg-white text-xs font-bold px-5 py-2 rounded-3xl shadow-xl flex items-center gap-2 rotate-12">
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        4.98/5
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- TÍNH NĂNG - Card rộng & hiện đại hơn -->
+    <section id="tinh-nang" class="py-24 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="px-6 py-2 bg-blue-900/20 text-sm font-medium rounded-3xl">CHẤT LƯỢNG CAO • PHÙ HỢP 3-10 TUỔI</span>
+                <h2 class="text-5xl font-semibold mt-4 logo-font tracking-tighter gradient-title-2">Những gì FinFin Mind mang lại cho con bạn</h2>
+                <p class="mt-4 max-w-md mx-auto">Hệ thống trò chơi tương tác sinh động kết hợp báo cáo theo dõi dành cho phụ huynh với thang đo 5 cấp độ – đồng hành cùng trẻ hình thành tư duy phản biện một cách tự nhiên, hứng thú và bền vững.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-zinc-800 rounded-3xl p-8 card-hover border border-blue-900/30">
+                    <div class="w-14 h-14 bg-blue-500/10 rounded-2xl flex items-center justify-center text-3xl mb-6">🧩</div>
+                    <h3 class="text-2xl font-semibold mb-3">Trò chơi tình huống tương tác</h3>
+                    <p class="">Mỗi trò chơi xoay quanh một tình huống cụ thể. Trẻ nhận diện vấn đề, lựa chọn phương án xử lý, giải thích lý do và nhận phản hồi ngay lập tức.</p>
+                    <ul class="mt-8 space-y-4 text-sm">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i>Lộ trình tăng dần độ khó theo nhóm tuổi 3-10</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i>Phần thưởng game hóa – giúp trẻ hứng thú mỗi ngày</li>
+                    </ul>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="bg-zinc-800 rounded-3xl p-8 card-hover border border-blue-900/30 relative">
+                    <div class="absolute -top-3 right-8 bg-amber-400 text-[10px] font-bold px-4 py-1 rounded-3xl">MỚI</div>
+                    <div class="w-14 h-14 bg-blue-500/10 rounded-2xl flex items-center justify-center text-3xl mb-6">🎯</div>
+                    <h3 class="text-2xl font-semibold mb-3">Lộ trình học tập cá nhân hóa</h3>
+                    <p class="">150+ tình huống trò chơi từ cơ bản đến nâng cao. Hệ thống tự động điều chỉnh theo khả năng nhận thức của trẻ.</p>
+                    <div class="mt-8 bg-zinc-900 rounded-2xl p-5 text-xs flex justify-between items-center">
+                        <div style="color: bisque;">Tiến độ hôm nay</div>
+                        <div class="text-emerald-400 font-semibold">87% • Streak 14 ngày</div>
+                    </div>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="bg-zinc-800 rounded-3xl p-8 card-hover border border-blue-900/30">
+                    <div class="w-14 h-14 bg-blue-500/10 rounded-2xl flex items-center justify-center text-3xl mb-6">📊</div>
+                    <h3 class="text-2xl font-semibold mb-3">Phân hệ phụ huynh – Theo dõi tiến bộ</h3>
+                    <p class="">Báo cáo chi tiết + thang đo 5 cấp độ. Dữ liệu giúp cá nhân hóa lộ trình cho từng trẻ.</p>
+                    
+                    <ul class="mt-6 text-[13px] space-y-2">
+                        <li>1. Chưa hình thành</li>
+                        <li>2. Hình thành ban đầu</li>
+                        <li>3. Đang phát triển</li>
+                        <li>4. Phát triển tốt</li>
+                        <li>5. Phát triển vượt trội</li>
+                    </ul>
+                    
+                    <div class="mt-6 h-2 bg-zinc-700 rounded-full overflow-hidden">
+                        <div class="progress-bar h-2 w-[92%] rounded-full"></div>
+                    </div>
+                    <div class="text-[10px] text-right mt-1">Mức độ hiện tại: Phát triển tốt</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+
+
+
+    
+    <script>
+        // Code điều khiển Hamburger Menu trên Mobile
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            let isMenuOpen = false;
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    isMenuOpen = !isMenuOpen;
+                    if (isMenuOpen) {
+                        // Hiện menu và đổi icon thành dấu X
+                        mobileMenu.classList.remove('translate-x-full');
+                        mobileMenuBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                    } else {
+                        // Ẩn menu và đổi lại icon 3 gạch
+                        mobileMenu.classList.add('translate-x-full');
+                        mobileMenuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

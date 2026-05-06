@@ -1,0 +1,151 @@
+{
+  "curriculum": [
+    {
+      "day": 1,
+      "phase": 1,
+      "title": "Tìm 5 điều khác thường",
+      "action_type": "observation",
+      "instruction": "Tìm 5 điểm bất thường trong bức tranh/ảnh."
+    },
+    {
+      "day": 2,
+      "phase": 1,
+      "title": "Đặt câu hỏi & Hộp bí ẩn",
+      "action_type": "questioning",
+      "instruction": "Đặt 10 câu hỏi 'Tại sao' cho đồ vật & đoán vật trong hộp kín."
+    },
+    {
+      "day": 3,
+      "phase": 1,
+      "title": "Đặt câu hỏi 'Tại sao?'",
+      "action_type": "questioning",
+      "instruction": "Đặt 5 câu hỏi 'Tại sao' liên quan đến đồ vật chọn sẵn."
+    },
+    {
+      "day": 4,
+      "phase": 1,
+      "title": "Nếu… thì sao?",
+      "action_type": "consequence",
+      "instruction": "Đưa ra 3 hệ quả cho tình huống kỳ lạ."
+    },
+    {
+      "day": 5,
+      "phase": 1,
+      "title": "Giác quan thám tử (P1)",
+      "action_type": "descriptive",
+      "instruction": "Miêu tả đồ vật bằng 5 giác quan."
+    },
+    {
+      "day": 6,
+      "phase": 1,
+      "title": "Giác quan thám tử (P2)",
+      "action_type": "descriptive",
+      "instruction": "Miêu tả đồ vật bằng 5 giác quan."
+    },
+    {
+      "day": 7,
+      "phase": 1,
+      "title": "Giác quan thám tử (P3)",
+      "action_type": "descriptive",
+      "instruction": "Miêu tả đồ vật bằng 5 giác quan."
+    },
+    {
+      "day": 8,
+      "phase": 2,
+      "title": "So sánh 2 đồ vật",
+      "action_type": "compare",
+      "instruction": "Liệt kê điểm giống và khác nhau giữa 2 đồ vật."
+    },
+    {
+      "day": 9,
+      "phase": 2,
+      "title": "Tìm nguyên nhân - kết quả",
+      "action_type": "cause_effect",
+      "instruction": "Tìm 3 nguyên nhân và 3 hậu quả cho tình huống cho trước."
+    },
+    {
+      "day": 10,
+      "phase": 2,
+      "title": "Bẻ khóa thông tin sai",
+      "action_type": "logic_check",
+      "instruction": "Tìm câu sai trong 3 câu (2 đúng - 1 sai) và giải thích."
+    },
+    {
+      "day": 11,
+      "phase": 2,
+      "title": "Tìm góc nhìn khác",
+      "action_type": "perspective",
+      "instruction": "Đưa ra góc nhìn của các nhân vật khác nhau trong tình huống."
+    },
+    {
+      "day": 12,
+      "phase": 2,
+      "title": "Sửa lỗi lập luận",
+      "action_type": "debate",
+      "instruction": "Chỉ ra lỗi sai trong nhận định chung và nêu ví dụ ngược lại."
+    },
+    {
+      "day": 13,
+      "phase": 2,
+      "title": "Mảnh ghép hoàn hảo",
+      "action_type": "drag_drop",
+      "instruction": "Kéo thả mảnh ghép đúng vào chỗ trống của câu chuyện."
+    },
+    {
+      "day": 14,
+      "phase": 2,
+      "title": "Tạo bản đồ tư duy mini",
+      "action_type": "mind_map",
+      "instruction": "Vẽ bản đồ tư duy 4 nhánh: Gì, Ở đâu, Tại sao, Nếu... thì sao."
+    },
+    {
+      "day": 15,
+      "phase": 3,
+      "title": "Bắt lỗi tin giả",
+      "action_type": "judgment",
+      "instruction": "Xem video ngắn, chọn 'Nghi ngờ' hoặc 'Tin' và đưa ra lý do."
+    },
+    {
+      "day": 16,
+      "phase": 3,
+      "title": "Truy tìm bằng chứng",
+      "action_type": "evidence",
+      "instruction": "Kéo 2 thẻ chứng cứ hợp lý nhất cho câu khẳng định."
+    },
+    {
+      "day": 17,
+      "phase": 3,
+      "title": "Cân não 2 phương án",
+      "action_type": "decision_making",
+      "instruction": "Lật ưu điểm/hạn chế của 2 phương án để quyết định."
+    },
+    {
+      "day": 18,
+      "phase": 3,
+      "title": "Reset năng lượng",
+      "action_type": "observation",
+      "instruction": "Chỉ ra các chi tiết vô lý trên bức ảnh."
+    },
+    {
+      "day": 19,
+      "phase": 3,
+      "title": "Phòng thí nghiệm mini",
+      "action_type": "prediction",
+      "instruction": "Dự đoán kết quả thí nghiệm."
+    },
+    {
+      "day": 20,
+      "phase": 3,
+      "title": "Tòa án mini",
+      "action_type": "defense",
+      "instruction": "Kéo thả bằng chứng để bảo vệ nhân vật."
+    },
+    {
+      "day": 21,
+      "phase": 3,
+      "title": "Trình bày quan điểm",
+      "action_type": "argumentation",
+      "instruction": "Trình bày quan điểm cá nhân kèm lý do, ví dụ và lợi ích."
+    }
+  ]
+}

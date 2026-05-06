@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kế hoạch • FinFin Mind</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="Image/favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 overflow-x-hidden text-slate-800">
+
+    <nav class="bg-zinc-950 border-b border-blue-900 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between relative z-50">
+            <div class="flex items-center shrink-0">
+                <a href="index.html"><img src="Image/logo.png" alt="FinFin Mind" class="h-10 md:h-14 w-auto transition-all duration-300 hover:scale-110"></a>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-10 text-sm font-medium absolute left-1/2 -translate-x-1/2">
+                <a href="muc_tieu.html" class="nav-link text-blue-100 hover:text-white">Mục tiêu</a>
+                <a href="y_tuong_phat_trien.html" class="nav-link text-blue-100 hover:text-white">Ý tưởng phát triển</a>
+                <a href="ke-hoach.html" class="nav-link text-white font-bold border-b-2 border-blue-500 pb-1">Kế hoạch</a>
+            </div>
+
+            <div class="flex items-center gap-2 md:gap-4">
+                <a href="mini_game.html" class="px-3 py-2 md:px-6 md:py-3 bg-gradient-to-r from-indigo-500 to-blue-500 text-white rounded-[14px] md:rounded-3xl font-bold text-[11px] md:text-sm flex items-center gap-1.5 md:gap-2 hover:scale-105 transition shadow-md whitespace-nowrap">
+                    <i class="fa-solid fa-gamepad"></i> <span class="hidden sm:inline">Mini game</span><span class="sm:hidden">Game</span>
+                </a>
+                <a href="login.html" class="px-3 py-2 md:px-6 md:py-3 border border-zinc-600 md:border-none md:bg-white text-white md:text-blue-950 rounded-[14px] md:rounded-3xl font-bold text-[11px] md:text-sm hover:bg-zinc-800 md:hover:bg-blue-100 transition whitespace-nowrap">Đăng nhập</a>
+                <button id="mobile-btn-3" class="md:hidden text-white text-xl ml-1 focus:outline-none w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/10 transition"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+
+        <div id="mobile-menu-3" class="fixed top-0 right-0 bottom-0 h-[100dvh] w-[65vw] bg-zinc-950 border-l border-zinc-800 z-40 transform translate-x-full transition-transform duration-300 md:hidden flex flex-col justify-start items-start gap-4 pt-24 px-6 shadow-2xl">
+            <a href="muc_tieu.html" class="w-full text-lg text-zinc-400 font-medium hover:text-white border-b border-zinc-800 pb-3">Mục tiêu</a>
+            <a href="y_tuong_phat_trien.html" class="w-full text-lg text-zinc-400 font-medium hover:text-white border-b border-zinc-800 pb-3">Ý tưởng phát triển</a>
+            <a href="ke-hoach.html" class="w-full text-lg text-white font-bold border-b border-zinc-800 pb-3">Kế hoạch</a>
+            <a href="#" onclick="alert('Chức năng tải app đang được phát triển!')" class="w-full mt-4 text-center py-3 bg-white text-blue-950 rounded-2xl font-bold text-base shadow-lg"><i class="fa-solid fa-download mr-2"></i> Tải app ngay</a>
+        </div>
+
+        <script>
+            document.getElementById('mobile-btn-3').onclick = function() {
+                var menu = document.getElementById('mobile-menu-3');
+                menu.classList.toggle('translate-x-full');
+                this.innerHTML = menu.classList.contains('translate-x-full') ? '<i class="fa-solid fa-bars"></i>' : '<i class="fa-solid fa-xmark"></i>';
+            };
+        </script>
+    </nav>
+
+    <header class="bg-zinc-900 py-20 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#10b981 1px, transparent 1px); background-size: 40px 40px;"></div>
+        <div class="max-w-5xl mx-auto px-6 relative z-10">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-white logo-font mb-6 leading-tight text-center">
+                Lộ trình & <span class="text-emerald-400">Kế hoạch triển khai</span>
+            </h1>
+            <p class="text-emerald-100 text-xl text-center max-w-3xl mx-auto leading-relaxed">
+                Chiến lược phát triển thị trường, lộ trình kinh doanh và dự toán ngân sách chi tiết của dự án FinFin Mind.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-16">
+        
+        <section class="mb-24">
+            <h2 class="text-3xl font-bold text-slate-900 mb-12 flex items-center gap-4 logo-font">
+                <span class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-xl">01</span>
+                Kế hoạch sản xuất và kinh doanh
+            </h2>
+            
+            <div class="relative border-l-4 border-blue-200 ml-6 md:ml-12 space-y-12">
+                <div class="relative pl-8 md:pl-12">
+                    <div class="absolute -left-[14px] top-1 w-6 h-6 bg-blue-500 rounded-full border-4 border-white shadow-sm"></div>
+                    <div class="bg-white p-6 md:p-8 rounded-3xl shadow-md border border-slate-100 hover:shadow-lg transition">
+                        <span class="inline-block px-4 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-bold mb-4">Giai đoạn 1 (0 – 6 tháng)</span>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">Phát triển và Thử nghiệm</h3>
+                        <p class="text-slate-600">Tập trung phát triển sản phẩm khả thi tối thiểu (MVP) và tiến hành thử nghiệm với người dùng hoàn toàn miễn phí để thu thập phản hồi.</p>
+                    </div>
+                </div>
+
+                <div class="relative pl-8 md:pl-12">
+                    <div class="absolute -left-[14px] top-1 w-6 h-6 bg-emerald-500 rounded-full border-4 border-white shadow-sm"></div>
+                    <div class="bg-white p-6 md:p-8 rounded-3xl shadow-md border border-slate-100 hover:shadow-lg transition">
+                        <span class="inline-block px-4 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm font-bold mb-4">Giai đoạn 2 (6 – 18 tháng)</span>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">Triển khai mô hình Freemium</h3>
+                        <p class="text-slate-600">Chính thức triển khai mô hình kinh doanh Freemium: Cung cấp tính năng cơ bản miễn phí và thu phí đối với các tính năng, báo cáo hoặc lộ trình nâng cao.</p>
+                    </div>
+                </div>
+
+                <div class="relative pl-8 md:pl-12">
+                    <div class="absolute -left-[14px] top-1 w-6 h-6 bg-purple-500 rounded-full border-4 border-white shadow-sm"></div>
+                    <div class="bg-white p-6 md:p-8 rounded-3xl shadow-md border border-slate-100 hover:shadow-lg transition">
+                        <span class="inline-block px-4 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-bold mb-4">Giai đoạn 3 (sau 18 tháng)</span>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">Mở rộng và Hợp tác</h3>
+                        <p class="text-slate-600">Tiến hành hợp tác chiến lược với các trường mầm non, tiểu học và bắt đầu mở rộng quy mô thị trường giáo dục.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-24">
+            <h2 class="text-3xl font-bold text-slate-900 mb-10 flex items-center gap-4 logo-font">
+                <span class="w-12 h-12 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center text-xl">02</span>
+                Kế hoạch phát triển thị trường (Quảng bá)
+            </h2>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-200 flex flex-col h-full hover:border-amber-400 transition-colors">
+                    <div class="w-14 h-14 bg-slate-100 rounded-2xl flex items-center justify-center text-2xl mb-6">📢</div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-4 border-b pb-4">Trước ra mắt</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+                        Giới thiệu ý tưởng, xây dựng video, hình ảnh quảng bá ứng dụng. Tổ chức các chương trình tọa đàm về vai trò của việc hình thành và phát triển tư duy phản biện từ sớm.
+                    </p>
+                    <div class="bg-amber-50 p-4 rounded-2xl">
+                        <span class="text-xs font-bold text-amber-800 uppercase tracking-wider block mb-2">Công cụ sử dụng</span>
+                        <div class="flex gap-3 text-amber-600 text-xl">
+                            <i class="fa-brands fa-facebook"></i>
+                            <i class="fa-brands fa-tiktok"></i>
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-8 shadow-md border-2 border-amber-400 flex flex-col h-full transform md:-translate-y-4">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 -mt-3 bg-amber-400 text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider">Giai đoạn trọng tâm</div>
+                    <div class="w-14 h-14 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center text-2xl mb-6 mt-2">🚀</div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-4 border-b pb-4">Ra mắt sản phẩm</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+                        Trải nghiệm dùng thử, chăm sóc khách hàng. Tổ chức các workshop cách dùng ứng dụng sao cho hợp lý, workshop kết hợp điều học được trong ứng dụng liên hệ ra thực tế.
+                    </p>
+                    <div class="bg-amber-50 p-4 rounded-2xl">
+                        <span class="text-xs font-bold text-amber-800 uppercase tracking-wider block mb-2">Công cụ sử dụng</span>
+                        <div class="flex flex-wrap gap-2 text-sm font-medium text-amber-700">
+                            <span class="bg-white px-2 py-1 rounded-md border border-amber-200">Facebook</span>
+                            <span class="bg-white px-2 py-1 rounded-md border border-amber-200">Tiktok</span>
+                            <span class="bg-white px-2 py-1 rounded-md border border-amber-200">Instagram</span>
+                            <span class="bg-white px-2 py-1 rounded-md border border-amber-200">Workshop</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-200 flex flex-col h-full hover:border-amber-400 transition-colors">
+                    <div class="w-14 h-14 bg-slate-100 rounded-2xl flex items-center justify-center text-2xl mb-6">📈</div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-4 border-b pb-4">Sau ra mắt</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+                        Duy trì nhận diện thương hiệu. Tiếp tục nâng cấp và cập nhật các nhiệm vụ, trò chơi mới hấp dẫn hơn.
+                    </p>
+                    <div class="bg-amber-50 p-4 rounded-2xl">
+                        <span class="text-xs font-bold text-amber-800 uppercase tracking-wider block mb-2">Công cụ sử dụng</span>
+                        <p class="text-sm text-amber-700 font-medium">Feedback của phụ huynh, kết quả khảo sát sự hiệu quả ứng dụng mang lại.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="text-3xl font-bold text-slate-900 mb-6 flex items-center gap-4 logo-font">
+                <span class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-xl">03</span>
+                Dự trù kinh phí dự kiến
+            </h2>
+            <p class="text-slate-600 mb-8 italic">Kinh phí dự kiến cho toàn bộ hoạt động đến sản phẩm cuối cùng. Sự hợp lý của dự trù kinh phí là căn cứ quan trọng để phân bổ tài nguyên.</p>
+            
+            <div class="overflow-x-auto bg-white rounded-3xl shadow-lg border border-slate-200">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-800 text-white">
+                            <th class="py-5 px-6 font-semibold w-16 text-center">TT</th>
+                            <th class="py-5 px-6 font-semibold">Nội dung chi</th>
+                            <th class="py-5 px-6 font-semibold text-right">Thành tiền (đ)</th>
+                            <th class="py-5 px-6 font-semibold text-center border-l border-slate-700">Tự đối ứng</th>
+                            <th class="py-5 px-6 font-semibold text-center">Tài trợ từ BTC</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-slate-700">
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="py-4 px-6 text-center text-slate-400">1</td>
+                            <td class="py-4 px-6 font-medium">Công lao động</td>
+                            <td class="py-4 px-6 text-right font-mono">20.000.000</td>
+                            <td class="py-4 px-6 text-center"><i class="fa-solid fa-circle-check text-emerald-500"></i></td>
+                            <td class="py-4 px-6 text-center"></td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="py-4 px-6 text-center text-slate-400">2</td>
+                            <td class="py-4 px-6 font-medium">Chuyên gia tư vấn</td>
+                            <td class="py-4 px-6 text-right font-mono">7.000.000</td>
+                            <td class="py-4 px-6 text-center"></td>
+                            <td class="py-4 px-6 text-center"><i class="fa-solid fa-circle-check text-blue-500"></i></td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="py-4 px-6 text-center text-slate-400">3</td>
+                            <td class="py-4 px-6 font-medium">Dịch vụ thuê ngoài (thiết kế, dựng video)</td>
+                            <td class="py-4 px-6 text-right font-mono">5.000.000</td>
+                            <td class="py-4 px-6 text-center"><i class="fa-solid fa-circle-check text-emerald-500"></i></td>
+                            <td class="py-4 px-6 text-center"></td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="py-4 px-6 text-center text-slate-400">4</td>
+                            <td class="py-4 px-6 font-medium">Chi phí phần mềm, công cụ lập trình,...</td>
+                            <td class="py-4 px-6 text-right font-mono">25.000.000</td>
+                            <td class="py-4 px-6 text-center"></td>
+                            <td class="py-4 px-6 text-center"><i class="fa-solid fa-circle-check text-blue-500"></i></td>
+                        </tr>
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                            <td class="py-4 px-6 text-center text-slate-400">5</td>
+                            <td class="py-4 px-6 font-medium">Chi phí khác (in ấn, truyền thông, khảo sát)</td>
+                            <td class="py-4 px-6 text-right font-mono">3.000.000</td>
+                            <td class="py-4 px-6 text-center"><i class="fa-solid fa-circle-check text-emerald-500"></i></td>
+                            <td class="py-4 px-6 text-center"></td>
+                        </tr>
+                        <tr class="bg-blue-50/50">
+                            <td class="py-5 px-6 font-bold text-center border-t border-slate-200"></td>
+                            <td class="py-5 px-6 font-bold text-slate-900 border-t border-slate-200 uppercase tracking-wide">Cộng Tổng</td>
+                            <td class="py-5 px-6 font-bold text-blue-700 text-right text-lg font-mono border-t border-slate-200">60.000.000</td>
+                            <td colspan="2" class="py-5 px-6 border-t border-slate-200"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="mt-4 flex gap-6 justify-end text-sm">
+                <div class="flex items-center gap-2 text-emerald-700 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-100">
+                    <i class="fa-solid fa-circle-check text-emerald-500"></i> Nguồn tự đối ứng
+                </div>
+                <div class="flex items-center gap-2 text-blue-700 bg-blue-50 px-3 py-1 rounded-lg border border-blue-100">
+                    <i class="fa-solid fa-circle-check text-blue-500"></i> Tài trợ từ BTC
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-zinc-950 py-12 text-center border-t border-zinc-800 mt-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <img src="Image/logo.png" alt="FinFin Mind" class="h-12 mx-auto mb-6 opacity-80">
+            <p class="text-zinc-500 text-sm">© 2026 FinFin Mind</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

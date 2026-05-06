@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mục tiêu • FinFin Mind</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="Image/favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-zinc-50 overflow-x-hidden text-zinc-800">
+
+    <nav class="bg-zinc-950 border-b border-blue-900 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between relative z-50">
+            <div class="flex items-center shrink-0">
+                <a href="index.html"><img src="Image/logo.png" alt="FinFin Mind" class="h-10 md:h-14 w-auto transition-all duration-300 hover:scale-110"></a>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-10 text-sm font-medium absolute left-1/2 -translate-x-1/2">
+                <a href="muc_tieu.html" class="nav-link text-white font-bold border-b-2 border-blue-500 pb-1">Mục tiêu</a>
+                <a href="y_tuong_phat_trien.html" class="nav-link text-blue-100 hover:text-white">Ý tưởng phát triển</a>
+                <a href="ke-hoach.html" class="nav-link text-blue-100 hover:text-white">Kế hoạch</a>
+            </div>
+
+            <div class="flex items-center gap-2 md:gap-4">
+                <a href="mini_game.html" class="px-3 py-2 md:px-6 md:py-3 bg-gradient-to-r from-indigo-500 to-blue-500 text-white rounded-[14px] md:rounded-3xl font-bold text-[11px] md:text-sm flex items-center gap-1.5 md:gap-2 hover:scale-105 transition shadow-md whitespace-nowrap">
+                    <i class="fa-solid fa-gamepad"></i> <span class="hidden sm:inline">Mini game</span><span class="sm:hidden">Game</span>
+                </a>
+                <a href="login.html" class="px-3 py-2 md:px-6 md:py-3 border border-zinc-600 md:border-none md:bg-white text-white md:text-blue-950 rounded-[14px] md:rounded-3xl font-bold text-[11px] md:text-sm hover:bg-zinc-800 md:hover:bg-blue-100 transition whitespace-nowrap">Đăng nhập</a>
+                <button id="mobile-btn-1" class="md:hidden text-white text-xl ml-1 focus:outline-none w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/10 transition"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+
+        <div id="mobile-menu-1" class="fixed top-0 right-0 bottom-0 h-[100dvh] w-[65vw] bg-zinc-950 border-l border-zinc-800 z-40 transform translate-x-full transition-transform duration-300 md:hidden flex flex-col justify-start items-start gap-4 pt-24 px-6 shadow-2xl">
+            <a href="muc_tieu.html" class="w-full text-lg text-white font-bold border-b border-zinc-800 pb-3">Mục tiêu</a>
+            <a href="y_tuong_phat_trien.html" class="w-full text-lg text-zinc-400 font-medium hover:text-white border-b border-zinc-800 pb-3">Ý tưởng phát triển</a>
+            <a href="ke-hoach.html" class="w-full text-lg text-zinc-400 font-medium hover:text-white border-b border-zinc-800 pb-3">Kế hoạch</a>
+            <a href="#" onclick="alert('Chức năng tải app đang được phát triển!')" class="w-full mt-4 text-center py-3 bg-white text-blue-950 rounded-2xl font-bold text-base shadow-lg"><i class="fa-solid fa-download mr-2"></i> Tải app ngay</a>
+        </div>
+        
+        <script>
+            document.getElementById('mobile-btn-1').onclick = function() {
+                var menu = document.getElementById('mobile-menu-1');
+                menu.classList.toggle('translate-x-full');
+                this.innerHTML = menu.classList.contains('translate-x-full') ? '<i class="fa-solid fa-bars"></i>' : '<i class="fa-solid fa-xmark"></i>';
+            };
+        </script>
+    </nav>
+
+    <header class="bg-zinc-900 py-16 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#3b82f6 1px, transparent 1px); background-size: 30px 30px;"></div>
+        <div class="max-w-4xl mx-auto px-6 relative z-10 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-white logo-font mb-4">Mục tiêu & Tầm nhìn</h1>
+            <p class="text-blue-200 text-lg">Hành trình xây dựng thế hệ trẻ có năng lực tư duy độc lập</p>
+        </div>
+    </header>
+
+    <main class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-6 space-y-12">
+            
+            <div class="flex flex-col md:flex-row gap-8 items-start">
+                <div class="w-16 h-16 shrink-0 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-2xl shadow-sm">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-zinc-900 mb-4 logo-font">1. Bối cảnh xã hội & Khoảng trống giáo dục</h2>
+                    <p class="text-zinc-600 leading-relaxed text-[17px] mb-4 text-justify">
+                        Dự án FinFin Mind được hình thành xuất phát từ nhận thức về tầm quan trọng của tư duy phản biện đối với sự phát triển toàn diện của trẻ em trong bối cảnh xã hội hiện đại. Trong kỷ nguyên công nghệ số và Internet phát triển mạnh mẽ, trẻ em ngày càng tiếp cận sớm với một lượng thông tin khổng lồ, đa chiều và không đồng nhất về chất lượng.
+                    </p>
+                    <p class="text-zinc-600 leading-relaxed text-[17px] mb-4 text-justify">
+                        Tuy nhiên, phần lớn trẻ em hiện nay vẫn tiếp nhận thông tin theo hướng thụ động, thiếu khả năng phân tích, đánh giá, so sánh và lựa chọn thông tin một cách có cơ sở. Thực trạng này đặt ra yêu cầu cấp thiết về việc hình thành tư duy phản biện ngay từ giai đoạn sớm.
+                    </p>
+                    <div class="bg-zinc-50 border-l-4 border-amber-400 p-5 rounded-r-xl mt-6 text-zinc-700 italic">
+                        "Thực tế hiện nay cho thấy phần lớn các ứng dụng giáo dục dành cho trẻ em mới chỉ tập trung vào việc truyền đạt kiến thức hoặc rèn luyện kỹ năng ghi nhớ, chưa chú trọng đúng mức đến việc phát triển tư duy độc lập."
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-8 items-start">
+                <div class="w-16 h-16 shrink-0 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl shadow-sm">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-zinc-900 mb-4 logo-font">2. Giải pháp từ FinFin Mind</h2>
+                    <p class="text-zinc-600 leading-relaxed text-[17px] text-justify">
+                        Từ khoảng trống trên, đề án hướng tới xây dựng và phát triển ứng dụng FinFin Mind – một nền tảng giáo dục số dành cho trẻ em từ 3 đến 10 tuổi (giai đoạn được xem là "thời kỳ vàng" trong việc hình thành tư duy, ngôn ngữ và nhân cách). Thông qua các hoạt động học tập mang tính tương tác cao, FinFin Mind tạo môi trường để trẻ chủ động tham gia vào quá trình suy luận, đưa ra lựa chọn, giải thích quan điểm.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-8 items-start">
+                <div class="w-16 h-16 shrink-0 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center text-2xl shadow-sm">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-zinc-900 mb-4 logo-font">3. Mục tiêu tổng quát & Giá trị mang lại</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mt-6">
+                        <div class="bg-white border border-zinc-200 p-6 rounded-2xl shadow-sm hover:shadow-md transition">
+                            <h3 class="font-bold text-lg text-blue-600 mb-2">Đối với Trẻ em</h3>
+                            <p class="text-zinc-600 text-sm leading-relaxed">
+                                Xây dựng giải pháp công nghệ giúp trẻ rèn luyện năng lực đặt câu hỏi, phân tích tình huống và đưa ra kết luận dựa trên lập luận logic. Thúc đẩy mô hình học tập chủ động.
+                            </p>
+                        </div>
+                        
+                        <div class="bg-white border border-zinc-200 p-6 rounded-2xl shadow-sm hover:shadow-md transition">
+                            <h3 class="font-bold text-lg text-emerald-600 mb-2">Đối với Phụ huynh</h3>
+                            <p class="text-zinc-600 text-sm leading-relaxed">
+                                Hỗ trợ theo dõi, đánh giá sự tiến bộ tư duy của trẻ trực quan qua dữ liệu. Là cầu nối vững chắc giữa cha mẹ và con cái trong quá trình giáo dục.
+                            </p>
+                        </div>
+                    </div>
+
+                    <p class="text-zinc-600 leading-relaxed text-[17px] mt-6 text-justify">
+                        Về phương diện khoa học và thực tiễn, đề án góp phần làm rõ tiềm năng ứng dụng công nghệ game hóa và phân tích dữ liệu học tập trong việc phát triển tư duy phản biện cho trẻ em. Kết quả này có thể mở rộng khả năng triển khai trong các cơ sở giáo dục mầm non và tiểu học.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-zinc-950 py-12 text-center border-t border-zinc-800 mt-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <img src="Image/logo.png" alt="FinFin Mind" class="h-12 mx-auto mb-6 opacity-80">
+            <p class="text-zinc-500 text-sm">© 2026 FinFin Mind</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
